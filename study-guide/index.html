@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXC 3430 Exam Study Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: ledger-style single column, sticky part switcher, figures set in mono like a working paper */
+:root{
+  --bg:#f5f7f6; --surface:#ffffff; --sunk:#e9eeec; --fg:#18211f; --muted:#5a6966; --line:#d3dcd9;
+  --accent:#0f6b5c; --accent-soft:#d8ece7; --debit:#1f5fa8; --credit:#a3452a;
+  --easy:#2f7d3c; --med:#a86a00; --hard:#b0322a;
+  --f-display:"Space Grotesk",system-ui,sans-serif; --f-body:"Inter",system-ui,-apple-system,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111816; --surface:#18211f; --sunk:#1f2a27; --fg:#e4ece9; --muted:#97a8a3; --line:#2e3b38;
+  --accent:#5cc2ad; --accent-soft:#1d3b35; --debit:#7fb0ec; --credit:#ec9a7f;
+  --easy:#7fcf8b; --med:#e8b453; --hard:#f08a80; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111816; --surface:#18211f; --sunk:#1f2a27; --fg:#e4ece9; --muted:#97a8a3; --line:#2e3b38;
+  --accent:#5cc2ad; --accent-soft:#1d3b35; --debit:#7fb0ec; --credit:#ec9a7f;
+  --easy:#7fcf8b; --med:#e8b453; --hard:#f08a80; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 4rem}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.9rem,5vw,2.6rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.6rem;font-weight:700;margin-top:3rem}
+h3{font-size:1.2rem;font-weight:600}
+h4{font-size:1rem;font-weight:600;margin-top:1rem}
+p,li{max-width:68ch}
+a{color:var(--accent)}
+code,.num{font-family:var(--f-mono);font-size:.9em}
+.eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+header.top{padding-block:2.5rem 1.5rem;display:grid;gap:.75rem}
+header.top p{color:var(--muted);margin:0}
+nav.parts{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:.6rem;display:flex;gap:.4rem;flex-wrap:wrap}
+nav.parts button{font:600 .9rem var(--f-display);border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:.45rem .85rem;border-radius:6px;cursor:pointer}
+nav.parts button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+nav.parts button:focus-visible,details summary:focus-visible,.got:focus-visible,.jump a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.jump{display:flex;flex-wrap:wrap;gap:.35rem .5rem;margin:1.25rem 0 0;padding:0;list-style:none}
+.jump a{font-size:.85rem;text-decoration:none;border:1px solid var(--line);padding:.2rem .6rem;border-radius:999px;color:var(--fg);background:var(--surface)}
+section.subject{border-top:1px solid var(--line);padding-top:1.75rem;margin-top:2.25rem;display:grid;gap:.6rem}
+section.subject:first-of-type{border-top:0;margin-top:1rem}
+.chap{font-family:var(--f-mono);font-size:.75rem;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+ul{padding-left:1.2rem;margin:.25rem 0}
+li{margin:.2rem 0}
+.key{background:var(--accent-soft);border-radius:8px;padding:.8rem 1rem}
+.key p{margin:.2rem 0}
+.tb{border:1px solid var(--line);border-left:3px solid var(--debit);background:var(--surface);border-radius:0 8px 8px 0;padding:.75rem 1rem;display:grid;gap:.3rem}
+.tb p{margin:.15rem 0}
+.tb .eyebrow{color:var(--debit)}
+.lvl.b{color:var(--debit)}
+.callout{border-left:3px solid var(--med);background:var(--surface);padding:.7rem 1rem;border-radius:0 8px 8px 0}
+.callout p{margin:.25rem 0}
+.tbl{overflow-x:auto;margin:.5rem 0}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem;min-width:280px}
+th,td{border-bottom:1px solid var(--line);padding:.35rem .7rem;text-align:left;vertical-align:top}
+th{font-family:var(--f-display);font-weight:600;background:var(--sunk)}
+td.n,th.n{text-align:right;font-family:var(--f-mono);font-size:.85rem;white-space:nowrap}
+tr.tot td{font-weight:600;border-top:2px solid var(--fg)}
+.dr{color:var(--debit);font-weight:600}.cr{color:var(--credit);font-weight:600}
+.exp{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.2rem;display:grid;gap:.5rem}
+.exp + .exp{margin-top:1rem}
+.exp p{margin:.15rem 0}
+.exp .ex{background:var(--sunk);border-radius:6px;padding:.6rem .8rem}
+.exp .ex p{margin:.15rem 0}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem;display:grid;gap:.5rem}
+.qs{display:grid;gap:.8rem}
+.qhead{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.lvl{font:600 .7rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:.15rem .5rem;border-radius:4px;border:1px solid currentColor}
+.lvl.e{color:var(--easy)}.lvl.m{color:var(--med)}.lvl.h{color:var(--hard)}
+.qn{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.got{margin-left:auto;font:500 .8rem var(--f-body);display:flex;align-items:center;gap:.35rem;color:var(--muted);cursor:pointer}
+.q p{margin:.15rem 0}
+details{border-top:1px dashed var(--line);padding-top:.5rem}
+details summary{cursor:pointer;font:600 .9rem var(--f-display);color:var(--accent);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";}
+details[open] summary::before{content:"▾ ";}
+.ans{display:grid;gap:.4rem;margin-top:.5rem}
+.ans p{margin:.1rem 0}
+.final{font-weight:600}
+.progress{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.tools{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.tools button{font:500 .85rem var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:.35rem .75rem;border-radius:6px;cursor:pointer}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.8rem}
+.grid2 > *{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem}
+.card h4{margin-top:0}
+.card p{margin:.2rem 0}
+footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+/* Focus aids */
+[hidden]{display:none!important}
+.tblist{margin:.2rem 0;padding-left:1.1rem;display:grid;gap:.35rem}
+.tblist>li{margin:0}
+.tblist ul{margin:.15rem 0 .1rem;padding-left:1.1rem;list-style:circle}
+.tblist ul li{margin:.1rem 0}
+.tbnote{font-size:.85rem;color:var(--muted)}
+.readtime{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+#readbar{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:4px;width:0;background:var(--accent);z-index:20;transition:width .1s linear}
+nav.parts .aids{margin-left:auto;display:flex;gap:.4rem}
+nav.parts .aids button{font-weight:500}
+nav.parts .aids button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--fg)}
+.chapnav{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-top:1.25rem;padding-top:1rem;border-top:1px dashed var(--line)}
+.chapnav button{font:600 .95rem var(--f-display);border:1px solid var(--accent);background:var(--surface);color:var(--accent);padding:.55rem 1rem;border-radius:8px;cursor:pointer}
+.chapnav button.next{background:var(--accent);color:var(--bg);margin-left:auto}
+.chapnav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chapcount{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);margin:.75rem 0 0}
+.onechap section.subject{border-top:0;margin-top:1rem}
+.jump a[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+html.big body{font-size:19px}
+html.big table{font-size:1rem}
+.focus [data-fb]{transition:opacity .2s}
+.focus [data-fb]:not(.lit){opacity:.28}
+@media (prefers-reduced-motion:reduce){#readbar,.focus [data-fb]{transition:none}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <span class="eyebrow">EXC 3430 · Fundamentals of Accounting and Finance</span>
+  <h1>Exam study guide</h1>
+  <p>Built from your lecture slides, worked examples, home and tutoring assignments, solutions and the Q&amp;A session of 12.11.2026. Three parts: a summary of every subject, the hard bits in plain words, and practice questions from easy to hard with answers hidden until you open them.</p>
+</header>
+
+<nav class="parts" role="tablist" aria-label="Guide parts">
+  <button role="tab" id="tab-exam" aria-controls="exam" aria-selected="false">Exam rules</button>
+  <button role="tab" id="tab-summary" aria-controls="summary" aria-selected="true">1 · Summary</button>
+  <button role="tab" id="tab-simple" aria-controls="simple" aria-selected="false">2 · Made simple</button>
+  <button role="tab" id="tab-practice" aria-controls="practice" aria-selected="false">3 · Practice</button>
+  <span class="aids"><button type="button" id="btn-focus" aria-pressed="false" title="Dim everything except what you are reading">Focus</button><button type="button" id="btn-big" aria-pressed="false" title="Larger text">A+</button></span>
+</nav>
+<div id="readbar" aria-hidden="true"></div>
+
+<!-- ================= EXAM RULES ================= -->
+<main>
+<div id="exam" role="tabpanel" aria-labelledby="tab-exam" hidden>
+<h2>What the lecturer said about the exam</h2>
+<p>From the Q&amp;A slides. These rules change how you answer, so read them once before practising.</p>
+<div class="grid2">
+  <div class="card"><h4>Format</h4><p>FLOWmulti school exam in WISEflow on your laptop. Roughly <b>1/3 theory, 2/3 calculation</b>. Allowed: the official course description, a pen and blank paper.</p></div>
+  <div class="card"><h4>What is examinable</h4><p>Everything from lectures, reading assignments and home assignments, including the exercises you did not have to submit. Financial accounting, managerial accounting and finance are all equally important.</p></div>
+  <div class="card"><h4>No formula sheet</h4><p>You get no formulas and are not expected to memorise any. Every formula can be rebuilt from the idea. Example: break-even is where total revenue equals total cost, so the formula falls out of that.</p></div>
+  <div class="card"><h4>Typing answers</h4><p>Only numbers in the boxes, no workings. Negative numbers with a minus sign: <code>-50</code>, never <code>(50)</code>. Decimal point is a dot.</p></div>
+  <div class="card"><h4>Rounding</h4><p>No instruction means whole numbers. If told to round, use the rounded in-between results for later steps. Tolerance where rounding is needed is 2%.</p></div>
+  <div class="card"><h4>Marking</h4><p>Many small boxes give partial credit, but each box is right or wrong. A follow-on mistake still counts as a mistake.</p></div>
+  <div class="card"><h4>Discount factor</h4><p>If asked for a discount factor, it means <code>1/(1+r)^t</code>, not <code>(1+r)^t</code>.</p></div>
+  <div class="card"><h4>Scope limits</h4><p>Double entry: you will record single transactions (debit/credit) and know their effect, not build full T-account sets and trial balances. ABC: cost pools will be given to you.</p></div>
+  <div class="card"><h4>The textbook counts too</h4><p>Reading assignments covered whole chapters of Atrill &amp; McLaney, <i>Accounting and Finance for Non-Specialists</i>, so book content for Chapters 1, 2, 3, 5, 7, 8 and 10 is examinable. Chapters 4, 6 and 9 were skipped in the course and are left out here.</p></div>
+</div>
+<div class="callout"><p><b>How the textbook is used in this guide.</b> The slides stay the main source. Blue "From your textbook" boxes in the summary follow the chapter summaries in your copy of the 12th edition, and questions tagged <b>Book</b> in the practice tab are the critical review questions and exercises from those chapters, with page numbers. The worked answers are mine; where the book has a solution at the back (coloured question numbers), check it against that.</p></div>
+</div>
+
+<!-- ================= PART 1 SUMMARY ================= -->
+<div id="summary" role="tabpanel" aria-labelledby="tab-summary">
+<h2>Part 1 · Summary of the material</h2>
+<ul class="jump">
+  <li><a href="#s1">Intro to accounting &amp; finance</a></li>
+  <li><a href="#s2">Financial position</a></li>
+  <li><a href="#s3">Financial performance</a></li>
+  <li><a href="#s4">Double-entry bookkeeping</a></li>
+  <li><a href="#s5">Cash flows</a></li>
+  <li><a href="#s7">Costs &amp; break-even</a></li>
+  <li><a href="#s8">Full costing</a></li>
+  <li><a href="#s10">Investment decisions</a></li>
+</ul>
+
+<section class="subject" id="s1">
+  <span class="chap">Chapter 1 · Part 1 Financial accounting</span>
+  <h3>Introduction to accounting and finance</h3>
+  <ul>
+    <li><b>Accounting</b> = collecting (identifying and recording), analysing and communicating financial information about a firm's economic interactions. Goal: help people make decisions.</li>
+    <li><b>Finance</b> = identifying the forms of financing available and judging their cost, benefits and risk. Goal: make finance decisions, using accounting information as the main input.</li>
+    <li><b>Financial accounting</b> gives information to outsiders (investors, lenders, suppliers, government). It is regulated and mostly backward-looking. <b>Managerial accounting</b> gives information to insiders (managers). It can be forward-looking and is often monthly.</li>
+    <li><b>Users:</b> owners, managers, employees, lenders, suppliers, customers, government, competitors, community. Outside investors are owners; owners are usually treated as outsiders to the business.</li>
+    <li><b>Equity vs debt:</b> equity is the owners' claim and gets what is left over; debt (lenders) must be repaid with interest regardless of profit.</li>
+  </ul>
+  <div class="key">
+    <p><b>Qualities of useful information</b></p>
+    <p>Two fundamental qualities: <b>relevance</b> (can change a decision by helping predict or confirm; plus the <b>materiality</b> threshold: material means leaving it out or misstating it would change a user's decision) and <b>faithful representation</b> (complete, neutral, free from error).</p>
+    <p>Enhancing qualities: <b>comparability</b>, <b>verifiability</b>, <b>timeliness</b>, <b>understandability</b>.</p>
+    <p>Cost–benefit: only produce information if its benefit exceeds its cost, though both are hard to measure (reports are a public good).</p>
+  </div>
+  <div class="key">
+    <p><b>Information asymmetry (home assignment 1)</b></p>
+    <p>The idea: an entrepreneur knows how good their project is, but an outside investor doesn't. If the investor can't trust the numbers, they assume the worst-ish case and demand a bigger slice of the business. A reliable accounting report fixes that.</p>
+    <p><b>What the letters mean</b></p>
+    <ul>
+      <li><b>I</b> = total investment the project needs.</li>
+      <li><b>EQ</b> = the entrepreneur's own money put in. So the investor provides <b>I − EQ</b>.</li>
+      <li><b>H</b> = the project's value if it turns out <b>H</b>igh (good).</li>
+      <li><b>L</b> = the project's value if it turns out <b>L</b>ow (bad).</li>
+      <li><b>p</b> = the <b>p</b>robability that it is the good (H) case; 1 − p is the chance of L.</li>
+      <li><b>α</b> (Greek "alpha") = the <b>share</b> of the business the investor asks for, as a fraction (0.4 = 40%).</li>
+      <li><b>α<sub>H</sub></b> ("alpha H") = the share asked for when a reliable report <b>proves</b> the value is H: α<sub>H</sub> = (I − EQ) ÷ H.</li>
+      <li><b>α<sub>p</sub></b> ("alpha p") = the share asked for when there's <b>no</b> reliable report, so the investor uses the <b>expected value</b> p × H + (1 − p) × L: α<sub>p</sub> = (I − EQ) ÷ expected value. This is bigger, because the expected value is lower than H.</li>
+      <li><b>Gain from the report</b> = (α<sub>p</sub> − α<sub>H</sub>) × H: the extra slice of a truly good business the entrepreneur keeps.</li>
+    </ul>
+    <p><b>Mini example:</b> investor provides 50; H = 100, L = 50, p = 50%. With a report: α<sub>H</sub> = 50 ÷ 100 = 0.5. Without: expected value = 0.5 × 100 + 0.5 × 50 = 75, so α<sub>p</sub> = 50 ÷ 75 = 0.667. Gain = (0.667 − 0.5) × 100 = <b>16.7</b>.</p>
+  </div>
+  <div class="tb"><span class="eyebrow">From your textbook (12th edition)</span>
+    <ul class="tblist"><li><b>Accounting</b> gives financial information so users can make more informed judgements and decisions; <b>finance</b> also improves decisions and deals with the business's financing and investing activities.</li><li><b>Accounting as a service:</b> for it to be useful it must be clear who the information is for and why.<ul><li>Owners, managers and lenders are key users, but there are several others.</li><li>Information should only be produced if its cost is less than the benefit.</li></ul></li><li><b>Accounting information system:</b> part of the business's total information system; like all such systems it identifies, records, analyses and reports.<ul><li>A reliable one is essential for an efficient business.</li></ul></li><li><b>Management vs financial accounting</b> differ in: types of reports, level of detail, time orientation, degree of regulation, and range and quality of information.</li><li><b>The changing face of accounting:</b> financial accounting has a better framework of rules and more international harmonisation; management accounting has become more outward-looking, with new cost-management methods for competitive advantage.</li><li><b>Ethics:</b> management accountants may be pressured to act unethically; many businesses and professional bodies have codes of ethics.</li><li><b>The quest for wealth creation:</b> the key financial objective is to enhance the owners' wealth, but the needs of customers, employees and the community cannot be ignored, and the right balance must be struck between <b>risk and return</b>.</li></ul>
+  </div>
+</section>
+
+<section class="subject" id="s2">
+  <span class="chap">Chapter 2</span>
+  <h3>Measuring and reporting financial position (balance sheet)</h3>
+  <ul>
+    <li><b>Three statements:</b> statement of cash flows (what cash moved?), income statement (how much wealth was created?), statement of financial position (what wealth is held at the end, and in what form?). The first two measure <b>flows over a period</b>; the SFP shows a <b>state at a point in time</b>.</li>
+    <li><b>Asset</b> = an economic resource that (1) gives a right to potential economic benefits not equally available to others, (2) the business controls, (3) arises from a past event, (4) can be measured in money. All four must hold. Tangible (physical) or intangible (patents).</li>
+    <li><b>Claims:</b> <b>equity</b> (owners) and <b>liabilities</b> (everyone else; obligation to transfer resources from a past event, until settled).</li>
+    <li><b>Current</b> = held or settled within the operating cycle or within a year. Everything else is <b>non-current</b>.<ul><li><b>Current assets</b> (things you own): inventories, trade receivables, cash.</li><li><b>Current liabilities</b> (things you owe): trade payables, bank overdraft, accrued expenses.</li></ul> Comparing current assets with current liabilities shows if the firm can pay its short-term bills.</li>
+    <li><b>Layout:</b> non-current assets first, then current (reverse order of liquidity); then equity, non-current liabilities, current liabilities. Total assets = total equity and liabilities.</li>
+  </ul>
+  <div class="key">
+    <p><b>Accounting equation</b> (no owner injections or withdrawals):</p>
+    <p><code>Assets(end) = Equity(start) + Profit(period) + Liabilities(end)</code></p>
+    <p>With injections/withdrawals: Equity(end) = Equity(start) + profit + injections − withdrawals.</p>
+  </div>
+  <p><b>Conventions:</b> business entity (owner and business are separate), historic cost (assets at purchase cost), prudence (bad news early, good news needs stronger evidence), going concern (assume the business carries on for the foreseeable future), dual aspect (every transaction has two effects), money measurement (only things measurable in money: so no own-grown brands, staff skill, reputation or location).</p>
+  <p><b>Valuing assets:</b> finite-life non-current assets are depreciated (tangible) or amortised (intangible); carrying amount = cost − accumulated depreciation. Infinite-life assets (land, some intangibles) are not depreciated. <b>Impairment</b> = a one-off cut for an unexpected loss of value (indefinite-life intangibles tested every year). <b>Inventories</b> at the lower of cost and net realisable value (selling price − selling costs).</p>
+  <p><b>Use and limits of the SFP:</b> shows how the business is financed and where funds are used, gives a starting point for value (book value ≠ market value), and lets you check liquidity.</p>
+  <div class="tb"><span class="eyebrow">From your textbook (12th edition)</span>
+    <ul class="tblist"><li><b>Three major statements:</b> the statement of cash flows (cash movements over a period), the income statement (wealth, i.e. profit, generated over a period) and the statement of financial position (accumulated wealth at a point in time).</li><li><b>The SFP</b> sets out assets on one side and claims on the other.<ul><li><b>Assets</b> are resources with certain characteristics, such as the potential to provide future economic benefits.</li><li><b>Claims</b> are obligations to provide cash or some other benefit to outside parties, and come in two types: <b>equity</b> (the owners' claim) and <b>liabilities</b> (others' claims).</li><li>Assets = Equity + Liabilities.</li></ul></li><li><b>Classification:</b> current assets are cash or near cash, held for sale or use in the normal course of business, for trading, or for the short term; non-current assets are the rest, held for long-term operations.<ul><li>Current liabilities are due in the normal operating cycle, held for trading, due within a year of the period end, or cannot be deferred for at least a year; non-current liabilities are the rest.</li></ul></li><li><b>Layouts:</b> the standard layout shows assets on top with equity and liabilities underneath; a variation deducts liabilities from total assets to reach <b>net assets</b>, with equity underneath.</li><li><b>Conventions</b> are rules that evolved to deal with practical problems.<ul><li>For the SFP: business entity, historic cost, prudence, going concern and dual aspect.</li></ul></li><li><b>Money measurement</b> limits the SFP.<ul><li>Goodwill, brands and human resources are hard to measure; an <b>arm's-length transaction</b> is normally needed before they can be reported.</li><li>Money is not a stable unit: it changes in value over time.</li></ul></li><li><b>Asset valuation:</b> non-current assets start at historic cost; fair values may be used if reliably obtainable (rarely possible for intangibles).<ul><li>Assets with finite lives are shown at cost (or fair value) less accumulated depreciation (amortisation).</li><li>An <b>impaired</b> asset is written down to its <b>recoverable amount</b>.</li><li>Inventories are at the lower of cost and net realisable value.</li></ul></li><li><b>Usefulness:</b> the SFP shows how finance has been raised and deployed, gives a starting point (only) for valuing the business, lets you explore relationships between items, and comparing wealth generated with wealth invested indicates how effective the business is.</li></ul>
+  </div>
+</section>
+
+<section class="subject" id="s3">
+  <span class="chap">Chapter 3</span>
+  <h3>Measuring and reporting financial performance (income statement)</h3>
+  <ul>
+    <li><b>Profit = revenue − expenses</b> for the period. Revenue = benefits from ordinary operations (assets up or liabilities down). Expense = outflow of benefits (assets down or liabilities up).</li>
+    <li>The income statement links the opening and closing SFP: profit is added to equity.</li>
+    <li><b>Cost of sales</b> = opening inventories + purchases − closing inventories.</li>
+    <li><b>Revenue recognition:</b> when control passes to the customer (possession, right to payment, acceptance, legal title, risks and rewards). Revenue and cash can differ in timing: credit sale = revenue now, cash later; payment in advance = cash now, no revenue yet. Long contracts: spread revenue over periods using output measures (milestones, units) or input measures (costs, hours).</li>
+    <li><b>Matching/accruals:</b> expenses go in the same period as the revenue they helped earn. Expense &gt; cash paid → <b>accrued expense</b> (current liability). Cash paid &gt; expense → <b>prepaid expense</b> (current asset). Profit is not cash in minus cash out.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Income statement layout</th><th class="n">Example</th></tr>
+    <tr><td>Sales revenue</td><td class="n">232,000</td></tr>
+    <tr><td>Cost of sales</td><td class="n">-154,000</td></tr>
+    <tr class="tot"><td>Gross profit</td><td class="n">78,000</td></tr>
+    <tr><td>Operating expenses (wages, rent, depreciation…)</td><td class="n">-53,400</td></tr>
+    <tr class="tot"><td>Operating profit</td><td class="n">24,600</td></tr>
+    <tr><td>Interest received / interest on borrowings</td><td class="n">+2,000 / -1,100</td></tr>
+    <tr class="tot"><td>Profit for the period</td><td class="n">25,500</td></tr>
+  </table></div>
+  <div class="key">
+    <p><b>Depreciation</b>: cost (purchase + delivery + installation + legal + improvements), useful life (economic life), residual value, method.</p>
+    <p>Straight-line: <code>(cost − residual) ÷ years</code> each year.</p>
+    <p>Reducing balance: fixed % of the carrying amount each year. Rate to hit residual R from cost C in n years: <code>P = 1 − (R/C)^(1/n)</code>.</p>
+    <p>Bought part-way through a year: annual charge × (time owned ÷ full year).</p>
+    <p>After an impairment, future depreciation is based on the impaired value.</p>
+  </div>
+  <div class="exp">
+    <span class="chap">Worked examples · one delivery van</span>
+    <div class="ex"><p><b>1. Cost:</b> price 20,000 + delivery 500 + fitting shelves 1,200 + legal/registration 300 = <b>22,000</b>. Everything needed to get the van ready to use counts. Insurance and fuel are running costs, so they are expenses, not part of cost.</p></div>
+    <div class="ex"><p><b>2. Useful life and residual value:</b> the business expects to use the van for <b>4 years</b> (its economic life, even if it could physically run for 10), then sell it for <b>6,000</b> (residual value). So the amount to depreciate is 22,000 − 6,000 = 16,000.</p></div>
+    <div class="ex"><p><b>3. Straight-line:</b> (22,000 − 6,000) ÷ 4 = <b>4,000 a year</b>. Carrying amount: 18,000 → 14,000 → 10,000 → 6,000.</p></div>
+    <div class="ex"><p><b>4. Reducing balance:</b> P = 1 − (6,000 ÷ 22,000)^(1/4) = 1 − 0.723 = <b>0.277</b> (27.7%). Year 1: 22,000 × 0.277 = 6,094, carrying amount 15,906. Year 2: 15,906 × 0.277 = 4,406, carrying amount 11,500. The charge is big early and shrinks each year, ending near 6,000.</p></div>
+    <div class="ex"><p><b>Both methods side by side</b> (cost 22,000, residual 6,000, 4 years):</p><div class="tbl"><table><tr><th>Year</th><th class="n">SL charge</th><th class="n">SL carrying amount</th><th class="n">RB charge (27.7%)</th><th class="n">RB carrying amount</th></tr><tr><td>Start</td><td class="n"></td><td class="n">22,000</td><td class="n"></td><td class="n">22,000</td></tr><tr><td>1</td><td class="n">4,000</td><td class="n">18,000</td><td class="n">6,094</td><td class="n">15,906</td></tr><tr><td>2</td><td class="n">4,000</td><td class="n">14,000</td><td class="n">4,406</td><td class="n">11,500</td></tr><tr><td>3</td><td class="n">4,000</td><td class="n">10,000</td><td class="n">3,186</td><td class="n">8,314</td></tr><tr><td>4</td><td class="n">4,000</td><td class="n">6,000</td><td class="n">2,303</td><td class="n">6,011</td></tr><tr class="tot"><td>Total</td><td class="n">16,000</td><td class="n"></td><td class="n">15,989</td><td class="n"></td></tr></table></div><p>How each RB charge is found: carrying amount at the start of the year × 27.7%. The small gap from 6,000 at the end comes from rounding the rate; with the unrounded rate it lands exactly on 6,000. Either way the total charged is about 16,000, the same as straight-line, just spread differently.</p></div>
+    <div class="ex"><p><b>5. Bought part-way through the year:</b> van bought on 1 October, year end 31 December, straight-line. First year charge = 4,000 × 3/12 = <b>1,000</b>.</p></div>
+    <div class="ex"><p><b>6. Impairment:</b> after 2 years of straight-line the carrying amount is 14,000, but the van is damaged and now worth only 9,000. Write it down: impairment loss = 14,000 − 9,000 = <b>5,000</b> (an expense). For the remaining 2 years, depreciation = (9,000 − 6,000) ÷ 2 = <b>1,500 a year</b>.</p></div>
+  </div>
+  <p><b>Inventory costing:</b> FIFO (oldest costs go to cost of sales), LIFO (newest costs go to cost of sales), AVCO (weighted average). With rising prices FIFO gives the lowest cost of sales, highest profit and highest closing inventory; LIFO the opposite; AVCO in between. IFRS (IAS 2) allows FIFO and AVCO only. <b>Consistency</b>: don't switch methods between periods without disclosed exceptional reason (same for depreciation).</p>
+  <p><b>Bad (irrecoverable) debts:</b> when it is reasonably certain a customer will not pay, write the receivable off as an expense in the period of the sale.</p>
+  <div class="tb"><span class="eyebrow">From your textbook (12th edition)</span>
+    <ul class="tblist"><li><b>The income statement</b> shows how much profit (or loss) was made over a period and links the opening and closing statements of financial position.<ul><li>Profit = total revenue − total expenses.</li><li>Three measures: <b>gross profit</b> (sales revenue − cost of sales), <b>operating profit</b> (gross profit − overheads) and <b>profit for the period</b> (operating profit + non-operating income − finance costs).</li></ul></li><li><b>Expenses and revenue:</b> cost of sales is found by matching each sale's cost, or as opening inventories + purchases − closing inventories.<ul><li>Classifying expenses is often a judgement (limited companies have rules).</li><li>Revenue is recognised when the business has performed its obligations, i.e. when <b>control</b> of the goods or services passes to the customer, either over a period or at a point in time.</li></ul></li><li><b>Matching</b>: expenses are matched to the revenue they help generate.<ul><li>An expense may differ from the cash paid, giving <b>accruals or prepayments</b> on the SFP.</li><li><b>Accruals convention</b>: profit = revenue − expenses, not cash receipts − cash payments.</li></ul></li><li><b>Depreciation</b> needs the cost (or fair value), useful life, residual value and a method.<ul><li>Straight-line spreads the amount evenly over the useful life.</li></ul></li><li><b>Depreciation methods:</b> straight-line or reducing balance; the method should follow the pattern in which the asset's benefits are used up.<ul><li>It allocates cost (or fair value) less residual value over the useful life, and it <b>does not provide funds for replacement</b>. "Depreciation is a process of allocation, not valuation."</li></ul></li><li><b>Selling a non-current asset:</b> gain or loss = proceeds − carrying amount; a part-exchange allowance counts as the proceeds.<ul><li>(Exercises 3.2 and 3.5 in the book, and your home assignment 3, use this.)</li></ul></li><li><b>Costing inventories:</b> FIFO, LIFO, AVCO.<ul><li>When prices rise, FIFO gives the lowest cost of sales and the highest closing inventories, LIFO the reverse, AVCO in between.</li><li><b>When prices fall, FIFO and LIFO swap places.</b> Inventories are shown at the lower of cost and net realisable value.</li></ul></li><li><b>Conventions in this chapter:</b> matching, accruals, <b>materiality</b> (small items need not follow strict rules, e.g. a cheap stapler can be expensed at once), and <b>consistency</b> (keep the same method over time; it helps compare one business over time more than between businesses).</li><li><b>Irrecoverable debts:</b> where it is reasonably certain a credit customer won't pay, the debt is written off.</li><li><b>Uses of the income statement:</b> it measures profit for the period and shows how that profit was made.<ul><li>Many figures are estimates of the future (useful lives, residual values, bad debts).</li></ul></li></ul>
+  </div>
+</section>
+
+<section class="subject" id="s4">
+  <span class="chap">Excurse</span>
+  <h3>Double-entry bookkeeping</h3>
+  <ul>
+    <li>Dual aspect is the idea (every transaction has two equal effects); double entry is the method that records it in at least two accounts, one debit and one credit. It keeps Assets = Equity + Liabilities balanced.</li>
+    <li>Each account is a T: title, <span class="dr">debit</span> (left) and <span class="cr">credit</span> (right).</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Account type</th><th>Increase</th><th>Decrease</th></tr>
+    <tr><td>Assets (cash, inventory, receivables, equipment)</td><td class="dr">Debit</td><td class="cr">Credit</td></tr>
+    <tr><td>Expenses (wages, rent, cost of sales, depreciation)</td><td class="dr">Debit</td><td class="cr">Credit</td></tr>
+    <tr><td>Liabilities (payables, borrowings, accruals)</td><td class="cr">Credit</td><td class="dr">Debit</td></tr>
+    <tr><td>Equity</td><td class="cr">Credit</td><td class="dr">Debit</td></tr>
+    <tr><td>Revenue</td><td class="cr">Credit</td><td class="dr">Debit</td></tr>
+  </table></div>
+  <div class="key">
+    <p><b>How to read this table</b></p>
+    <ul>
+      <li><b>"Debit" and "credit" don't mean good or bad, or more or less.</b> They just mean <b>which side</b> of the account you write the number on: debit = <b>left</b>, credit = <b>right</b>.</li>
+      <li>Read each row as: "when this kind of account <b>goes up</b>, write it on this side; when it <b>goes down</b>, write it on the other side".</li>
+      <li>So yes: <b>if an asset increases, you debit it</b> (write it on the left). If an asset decreases, you credit it (write it on the right).</li>
+      <li>Liabilities, equity and revenue work the <b>opposite</b> way: they go up on the credit (right) side.</li>
+      <li><b>Every transaction has one debit and one credit of the same amount.</b> That is what keeps Assets = Equity + Liabilities true.</li>
+    </ul>
+    <p><b>Example 1:</b> you buy equipment for 500 cash. Equipment (asset) goes up → <span class="dr">debit Equipment 500</span>. Cash (asset) goes down → <span class="cr">credit Cash 500</span>.</p>
+    <p><b>Example 2:</b> you borrow 1,000 from the bank. Cash (asset) goes up → <span class="dr">debit Cash 1,000</span>. Borrowings (liability) go up → <span class="cr">credit Borrowings 1,000</span>.</p>
+    <p><b>Example 3:</b> you pay wages of 200 in cash. Wages (expense) go up → <span class="dr">debit Wages 200</span>. Cash goes down → <span class="cr">credit Cash 200</span>.</p>
+    <p><b>Memory trick:</b> <b>DEA-LER</b>. <b>D</b>rawings, <b>E</b>xpenses, <b>A</b>ssets increase on the <b>debit</b> side; <b>L</b>iabilities, <b>E</b>quity, <b>R</b>evenue increase on the <b>credit</b> side.</p>
+  </div>
+  <ul>
+    <li><b>Balancing an account:</b> total the bigger side, put the gap on the smaller side as "balance c/d", bring it down on the other side as "balance b/d".</li>
+    <li><b>Trial balance:</b> list every debit and credit balance; the two totals must match or there is a mistake.</li>
+    <li><b>Closing:</b> revenue and expense accounts are transferred to an income statement account; its balancing figure (profit on the debit side, loss on the credit side) goes to equity. End-of-period adjustments (prepaid rent, accrued electricity, depreciation) are made first.</li>
+  </ul>
+</section>
+
+<section class="subject" id="s5">
+  <span class="chap">Chapter 5</span>
+  <h3>Measuring and reporting cash flows</h3>
+  <ul>
+    <li>Cash matters because claims are settled in cash; a profitable firm can still fail if it runs out (credit sales raise profit but not cash; buying machines uses cash but doesn't hit profit at once).</li>
+    <li>Three sections: <b>operating</b> (day-to-day trading, after tax and the financing costs linked to it), <b>investing</b> (buying/selling non-current assets), <b>financing</b> (long-term funding: loans, shares, repayments).</li>
+    <li>Negative investing cash flow is usually a good sign: the firm is investing in its future.</li>
+    <li><b>Direct method</b>: list actual operating receipts and payments (rare). <b>Indirect method</b>: start from profit and adjust (common, and what you'll be asked).</li>
+  </ul>
+  <div class="key">
+    <p><b>Indirect method (as taught in the course)</b></p>
+    <p>Profit before tax (after interest) + depreciation + interest expense</p>
+    <p>− increase in inventories − increase in receivables + increase in payables (signs flip for decreases)</p>
+    <p>= Cash generated from operations − interest paid − tax paid − dividends paid = Net cash from operating activities</p>
+    <p>Tax paid = tax owed at start + tax charge for year − tax owed at end.</p>
+    <p>Non-current asset purchases = closing carrying amount − opening + depreciation (no disposals).</p>
+    <p>Investing and financing: compare opening and closing SFP for non-current assets, non-current liabilities and equity.</p>
+  </div>
+  <div class="tb"><span class="eyebrow">From your textbook (12th edition)</span>
+    <ul class="tblist"><li><b>Why a statement of cash flows:</b> no business can operate without cash.<ul><li>The statement reveals cash movements over a period, which can't readily be seen from the income statement (that focuses on revenue and expenses).</li><li>Profit and cash generated are rarely equal.</li><li>It is a major statement alongside the income statement and the SFP.</li></ul></li><li><b>Preparing it:</b> three categories, <b>operating</b>, <b>investing</b> and <b>financing</b> activities.<ul><li>Their total is the net increase or decrease in cash and cash equivalents.</li><li>A reconciliation checks that opening cash + net change = closing cash.</li></ul></li><li><b>Cash from operations</b> can be found by the <b>direct method</b> (analysing the cash records) or the <b>indirect method</b> (using the income statement and SFPs): take operating profit, add back depreciation, then adjust for changes in inventories, receivables and payables (<b>working capital</b>).</li><li><b>Interpreting it:</b> it shows the main sources and uses of cash.<ul><li>Tracking it over several periods can reveal financing and investing patterns and help predict what management will do next.</li></ul></li><li><b>From the exercises:</b> bonus issues, inventory write-downs and depreciation have no cash effect; a loss on disposal is added back like extra depreciation and the sale proceeds go under investing.</li></ul>
+  </div>
+</section>
+
+<section class="subject" id="s7">
+  <span class="chap">Chapter 7 · Part 2 Managerial accounting</span>
+  <h3>The relevance and behaviour of costs</h3>
+  <ul>
+    <li><b>Cost</b> = amount sacrificed to reach a business objective. <b>Historic cost</b> = what was paid (not relevant for decisions). <b>Opportunity cost</b> = value of the next best option given up. <b>Outlay cost</b> = future amount to be spent.</li>
+    <li><b>Relevant cost</b>: must (1) relate to the objective (owners' wealth), (2) be a future cost, (3) differ between the options. All three, or it is irrelevant. Sunk (past) costs and costs common to all options are ignored.</li>
+    <li><b>Fixed costs</b> stay the same when volume changes (rent, insurance, salaries, usually depreciation). Average fixed cost falls as volume rises; marginal fixed cost is zero. <b>Stepped</b> fixed costs jump at capacity limits. <b>Variable costs</b> move with volume (materials, piece-rate labour). <b>Semi-fixed</b> have both parts (electricity).</li>
+  </ul>
+  <div class="key">
+    <p><b>Break-even point (BEP):</b> total revenue = total cost. With b units: <code>b × price = FC + b × VC</code> → <code>b = FC ÷ (price − VC)</code>.</p>
+    <p><b>Contribution per unit</b> = price − variable cost (it "contributes" to fixed costs, then profit).</p>
+    <p><b>Contribution margin ratio</b> = contribution ÷ price.</p>
+    <p><b>Margin of safety</b> = planned volume − BEP (also as % of planned volume).</p>
+    <p><b>Operating gearing</b>: share of fixed costs vs variable costs. High gearing → profit swings more with volume (more risk, more reward).</p>
+  </div>
+  <p><b>Weaknesses of break-even analysis:</b> real costs and revenues are not linear (economies/diseconomies of scale, demand falls at high prices), stepped fixed costs, multi-product firms (shared fixed costs, products affect each other). Linearity is fine over a narrow range, and forecasting errors are often the bigger problem.</p>
+  <p><b>Marginal analysis</b> (only costs and revenues that change; fixed costs usually ignored for small, short-term changes). Four uses:</p>
+  <ul>
+    <li><b>Pricing / special orders:</b> accept if price &gt; marginal (variable) cost, when there is spare capacity. Then weigh qualitative points (better offer later, upsetting regular customers, maybe cut capacity instead, entering a new market).</li>
+    <li><b>Scarce resources:</b> rank products by <b>contribution per unit of the scarce factor</b>, fill demand in that order.</li>
+    <li><b>Make or buy:</b> compare the buy price with the variable cost of making (plus any opportunity cost of the capacity used).</li>
+    <li><b>Close or continue:</b> look at contribution, not profit after allocated fixed costs. A segment with positive contribution helps cover fixed costs that stay if it closes.</li>
+  </ul>
+  <p><b>Opportunity cost of a scarce resource</b> (extra slides): the profit one more unit of the resource would earn in its best remaining use. Adding it to variable cost per unit gives "cost including opportunity cost". With a price-demand function, it is the Lagrange multiplier λ.</p>
+  <div class="tb"><span class="eyebrow">From your textbook (12th edition)</span>
+    <ul class="tblist"><li><b>Relevant costs</b> include future <b>opportunity costs</b> and <b>differential future outlay costs</b>.<ul><li><b>Irrelevant costs</b> are all past costs, all <b>committed costs</b> (already contracted, so they can't be avoided), and future outlay costs that are the same whatever you decide.</li></ul></li><li><b>Relevant cost of items you already hold</b> (exercise 7.1): an item in regular use costs its <b>replacement cost</b>; a surplus item costs its <b>net realisable value</b> (what you could sell it for); idle staff paid anyway cost nothing extra.</li><li><b>Break-even point</b> can be in units or sales revenue: BEP (units) = fixed cost for the period ÷ contribution per unit.<ul><li>Knowing it helps assess risk.</li><li>Contribution ratio = contribution ÷ sales revenue (× 100%).</li><li>Margin of safety = planned activity − BEP.</li><li><b>Operating gearing</b> = the extent to which total cost is fixed rather than variable.</li></ul></li><li><b>Target profit:</b> volume needed = (fixed costs + target profit) ÷ contribution per unit (used in exercise 7.3).</li><li><b>Marginal analysis</b> ignores fixed costs that the decision doesn't change.<ul><li>Contracts: look only at the effect on contribution.</li><li>Scarce resources: maximise contribution per unit of the <b>limiting factor</b>.</li><li>Make-or-buy (<b>outsourcing</b>): pick the option with the highest total contribution.</li><li>Closing/continuing: judge by the net effect on total contribution.</li></ul></li></ul>
+  </div>
+</section>
+
+<section class="subject" id="s8">
+  <span class="chap">Chapter 8</span>
+  <h3>Full costing</h3>
+  <ul>
+    <li><b>Full cost</b> = all resources sacrificed to supply a product or service, including a share of running the whole facility. <b>Cost unit</b> = one unit of whatever is being costed.</li>
+    <li>Managers use full cost for <b>pricing and output</b>, <b>cost control</b>, <b>assessing relative efficiency</b> and <b>assessing performance</b>.</li>
+    <li><b>Single-product (process costing):</b> full cost per unit = total manufacturing cost ÷ units produced. Problems: depreciation is an estimate, which material cost to use (replacement vs historic), work in progress.</li>
+    <li><b>Multi-product (job costing):</b> direct costs per job + a share of indirect costs (overheads).</li>
+    <li><b>Direct cost</b> can be traced to a cost unit (materials, direct labour). <b>Indirect cost</b> cannot. This is a different split from fixed/variable: power for machines is variable but indirect; salaried labour on a job can be direct but fixed.</li>
+  </ul>
+  <div class="key">
+    <p><b>Overhead absorption (recovery) rate</b> = total overheads ÷ total of the chosen basis (e.g. direct labour hours, machine hours).</p>
+    <p>Job full cost = direct materials + direct labour + rate × basis used by the job.</p>
+    <p>Pick a sensible basis: machine hours for capital-intensive work, labour hours for labour-intensive work. Use the same basis for all jobs, though different overhead segments (or cost centres/departments) can each have their own basis.</p>
+  </div>
+  <p><b>Activity-based costing (ABC):</b> overheads are now often bigger than direct costs, so spreading them on labour hours distorts results. ABC: (1) set up a cost pool per support activity, (2) assign each activity's costs to its pool, (3) cost driver rate = pool ÷ total driver usage, then charge each product rate × its usage. ABC tends to put more cost on low-volume, complex products than traditional costing does.</p>
+  <p><b>Cost-plus pricing:</b> price = full cost × (1 + mark-up). Danger: full cost per unit depends on volume. If volume falls, unit cost rises, price rises, volume falls further (a downward spiral). The profit-maximising (Cournot) price comes from marginal revenue = marginal cost instead.</p>
+  <div class="tb"><span class="eyebrow">From your textbook (12th edition)</span>
+    <ul class="tblist"><li><b>Full (absorption) cost</b> = total resources sacrificed to reach an objective.<ul><li>Uses: pricing and output decisions, exercising control, assessing relative efficiency, and <b>profit measurement</b>.</li></ul></li><li><b>Three costing approaches:</b> <b>process costing</b> for identical units (cost per unit = total cost ÷ units); <b>job costing</b> for distinct units (direct cost + share of indirect cost); <b>batch costing</b> when a job is a batch of identical units (cost per unit = batch cost ÷ units in the batch).</li><li>Direct/indirect is not the same as variable/fixed.<ul><li>Indirect costs need arbitrary bases with no single correct method; the <b>direct labour hour basis is the most popular in practice</b>.</li></ul></li><li><b>Cost centres:</b> areas, activities or functions whose costs are found separately.<ul><li>Overheads can be split by cost centre (department), each with its own recovery rate (exercise 8.3).</li></ul></li><li><b>Cost-plus pricing:</b> price = full cost + a profit margin.<ul><li>Whether this works depends on the market (critical review 8.2).</li></ul></li><li><b>ABC</b> treats all overheads as caused ("driven") by activities.<ul><li>Supporters say it suits modern businesses and that finding the cost drivers improves control of overheads.</li><li>Critics say it is time-consuming and expensive for the gain.</li><li>Full cost can also be criticised as backward-looking: it includes some information irrelevant to decisions and leaves out some that is relevant.</li></ul></li></ul>
+  </div>
+</section>
+
+<section class="subject" id="s10">
+  <span class="chap">Chapter 10 · Part 3 Finance</span>
+  <h3>Making capital investment decisions</h3>
+  <ul>
+    <li>Investment = a big outlay now for benefits spread over later years. Important because the amounts are large, timescales long, and it is hard to back out.</li>
+    <li>Use cash flows (operating profit before depreciation is a proxy). Ignore past costs, include opportunity costs, include tax and working-capital needs, and <b>do not treat interest as a cash flow</b> (discounting already covers financing cost).</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Method</th><th>How</th><th>Accept if</th><th>Main problems</th></tr>
+    <tr><td><b>ARR</b></td><td>Average annual operating profit (after depreciation) ÷ average investment ((cost + residual) ÷ 2)</td><td>≥ target ARR; highest wins</td><td>Ignores timing; uses profit not cash; average investment quirks (giving the asset away raises ARR); target is subjective</td></tr>
+    <tr><td><b>Payback</b></td><td>Time until cumulative net cash flow reaches 0 (assume even flows in the year)</td><td>≤ max payback; shortest wins</td><td>Ignores cash after payback and timing within it; not about wealth; target subjective</td></tr>
+    <tr><td><b>NPV</b></td><td>Sum of cash flows × 1/(1+r)^t, including t=0</td><td>NPV &gt; 0; highest wins</td><td>Needs a cost of capital; the theoretically best method</td></tr>
+    <tr><td><b>IRR</b></td><td>The r that makes NPV = 0 (trial and error / Solver)</td><td>IRR &gt; hurdle rate (cost of capital); highest wins</td><td>Ignores scale of the investment, so can rank projects wrongly</td></tr>
+    <tr><td><b>Residual income</b></td><td>RI<sub>t</sub> = net income<sub>t</sub> − r × operating assets<sub>t−1</sub></td><td>PV of RI &gt; 0</td><td>Gives the same answer as NPV (Lücke–Preinreich), but per period</td></tr>
+  </table></div>
+  <div class="key">
+    <p><b>What the letters mean</b></p>
+    <ul>
+      <li><b>r</b> = the <b>discount rate</b>, i.e. the <b>cost of capital</b> (the return investors require), written as a decimal: 10% → r = 0.10. It is <b>not</b> residual income.</li>
+      <li><b>RI</b> = <b>residual income</b>: the profit left after charging for the capital used, RI = net income − r × operating assets.</li>
+      <li><b>t</b> or <b>n</b> = the year number (t = 0 is today, t = 1 is the end of year 1). <b>t−1</b> = the year before, so RI uses the assets at the <b>start</b> of the year.</li>
+      <li><b>CF</b> = cash flow; <b>PV</b> = present value (what a future amount is worth today); <b>NPV</b> = net present value (sum of all PVs).</li>
+      <li><b>OA</b> = operating assets (capital tied up in the project); <b>C</b> = cash in from operations; <b>I</b> = cash invested.</li>
+    </ul>
+    <p><b>Example:</b> r = 10%, operating assets at the start of the year 1,000, net income 150. RI = 150 − 0.10 × 1,000 = <b>50</b>: the project earned 50 more than investors required.</p>
+  </div>
+  <div class="key">
+    <p><b>Why time matters:</b> money today could earn interest elsewhere (opportunity cost), and later cash is riskier. Required return = basic interest rate (with inflation) + risk premium = <b>cost of capital</b> (mix of equity and debt).</p>
+    <p>PV of a cash flow in year n: <code>CF ÷ (1+r)^n</code>. Discount factor: <code>1/(1+r)^n</code>.</p>
+    <p><b>Clean surplus:</b> over a project's whole life, total net income = total free cash flow (Σ(C − I)). Only the timing differs, which is why PV of net income ≠ NPV.</p>
+    <p><b>Lücke–Preinreich theorem:</b> PV of residual incomes = PV of free cash flows (NPV), when operating assets OA<sub>t</sub> = capital tied up (e.g. carrying value of the machine + inventory + receivables).</p>
+  </div>
+  <p>In practice firms use several methods together; NPV and IRR are most popular with large firms, payback remains common.</p>
+  <div class="tb"><span class="eyebrow">From your textbook (12th edition)</span>
+    <ul class="tblist"><li><b>ARR</b> = average accounting profit as a % of the average investment.<ul><li>Simple to use, but not related to shareholders' wealth (can lead to illogical decisions), takes almost no account of timing, and ignores some relevant information while including some irrelevant.</li><li>Much inferior to NPV.</li><li>Closely related to the <b>ROCE</b> ratio.</li></ul></li><li><b>Payback</b> = time for the initial outlay to be repaid from the cash inflows.<ul><li>Not related to wealth, ignores inflows after payback, takes little account of timing, doesn't always give clear signals.</li><li>Still widely used because it is easy to understand and gives an insight into <b>liquidity</b>.</li></ul></li><li><b>NPV</b> = sum of the discounted net cash flows.<ul><li>Money has a time value; PV = cash flow × 1/(1+r)<sup>n</sup>.</li><li>Discounting brings cash flows at different times onto a common basis.</li><li>NPV relates directly to shareholders' wealth, accounts for timing, uses all relevant information, and gives clear signals.</li></ul></li><li><b>IRR</b> = the discount rate that gives NPV = 0, i.e. the average % return.<ul><li>Accept if above the cost of capital.</li><li>Usually found by trial and error (a computer).</li><li>Usually agrees with NPV but can mislead when competing projects differ in size; unconventional cash flows can give <b>multiple IRRs</b>.</li><li>Inferior to NPV.</li></ul></li><li><b>The discount rate</b> reflects the interest you give up, <b>inflation</b> and a <b>risk premium</b>: together the <b>cost of capital</b>.</li><li><b>In practice</b> all four methods are widely used, discounting methods are growing, many firms use more than one, and larger firms are more sophisticated.<ul><li>Investment should also fit the strategy, playing to the business's strengths.</li></ul></li><li><b>Working capital</b> (critical review 10.4): extra inventories and receivables are cash tied up at the start; at the end they are sold and collected, so that cash flows back in.</li></ul>
+  </div>
+</section>
+</div>
+
+<!-- ================= PART 2 SIMPLE ================= -->
+<div id="simple" role="tabpanel" aria-labelledby="tab-simple" hidden>
+<h2>Part 2 · The hard bits, made simple</h2>
+<p>Each idea in everyday words, then a tiny example with small numbers.</p>
+
+<div class="exp">
+  <span class="chap">Ch 3 · Accruals</span>
+  <h3>Profit is about when you earn and use things, not when cash moves</h3>
+  <p>Think of your phone. You use it all of December, but the bill arrives in January. December still "cost" you that bill. Accounting puts the expense in the month you used the service. If you haven't paid yet, you owe it: that is an <b>accrued expense</b> (a liability). If you pay ahead, like rent for next year, you've paid for something you haven't used: that is a <b>prepaid expense</b> (an asset, like a voucher).</p>
+  <div class="ex"><p><b>Example:</b> rent is 1,000 a month. On 1 Dec you pay 3,000 for Dec, Jan and Feb. Year end is 31 Dec.</p><p>Rent expense for the year: 1,000. Prepaid rent (asset): 2,000. Cash down: 3,000.</p></div>
+</div>
+
+<div class="exp">
+  <span class="chap">Excurse · Debits and credits</span>
+  <h3>Debit is just "left", credit is just "right"</h3>
+  <p>Forget "debit = bad". Every account has a left and a right side. For things the business <b>has or uses up</b> (assets, expenses), growth goes on the left. For <b>where the money came from</b> (liabilities, equity, revenue), growth goes on the right. Each transaction puts the same amount on one left and one right, so the books always balance.</p>
+  <div class="ex"><p><b>Example:</b> buy stock for 500 on credit. Stock (asset) grows: <span class="dr">Dr Inventories 500</span>. You owe the supplier more (liability grows): <span class="cr">Cr Trade payables 500</span>. Cash doesn't move at all.</p></div>
+</div>
+
+<div class="exp">
+  <span class="chap">Ch 3 · Depreciation</span>
+  <h3>Spreading a big purchase over the years that use it</h3>
+  <p>A van that lasts 5 years helps earn money for 5 years, so its cost is spread out. <b>Straight-line</b> takes the same slice every year. <b>Reducing balance</b> takes the same <i>percentage</i> of what's left, so big slices early and small slices later (good for machines that lose efficiency).</p>
+  <div class="ex"><p><b>Straight-line:</b> cost 10,000, residual 2,000, 4 years → (10,000 − 2,000) ÷ 4 = 2,000 a year.</p>
+  <p><b>Reducing balance 50%:</b> 10,000 → 5,000 depreciation → 5,000 left → 2,500 depreciation → 2,500 left…</p>
+  <p><b>Finding the %:</b> each year you keep (1 − P) of the value, so after n years R = C × (1 − P)^n. Rearranged: P = 1 − (R/C)^(1/n). Cost 16,000, residual 1,000, 4 years: (1/16)^(1/4) = 0.5, so P = 50%.</p></div>
+</div>
+
+<div class="exp">
+  <span class="chap">Ch 3 · Inventory costing</span>
+  <h3>FIFO, LIFO, AVCO: which price tag goes on what you sold?</h3>
+  <p>When identical goods were bought at different prices, you need a rule for which cost counts as "sold". It doesn't have to match which physical item left the shelf.</p>
+  <ul><li><b>FIFO:</b> the oldest price tags are sold first. Leftover stock carries the newest prices.</li>
+  <li><b>LIFO:</b> the newest price tags are sold first. Leftover stock carries the oldest prices. Not allowed under IFRS.</li>
+  <li><b>AVCO:</b> mix all the tags into one average price.</li></ul>
+  <div class="ex"><p><b>Example:</b> buy 1 unit at 10, then 1 at 14. Sell 1 for 20.</p><p>FIFO: cost of sales 10, profit 10, stock 14. LIFO: cost 14, profit 6, stock 10. AVCO: cost 12, profit 8, stock 12. When prices rise, FIFO shows the most profit.</p></div>
+</div>
+
+<div class="exp">
+  <span class="chap">Ch 5 · Indirect method</span>
+  <h3>Turning profit back into cash</h3>
+  <p>Profit includes things that aren't cash. The indirect method starts at profit and undoes those:</p>
+  <ul>
+    <li><b>Add back depreciation</b>: it reduced profit, but no cash left.</li>
+    <li><b>Add back interest expense</b>, then later subtract interest <i>paid</i> (the course puts the cash payment in its own line).</li>
+    <li><b>More stock or more receivables</b> = cash is stuck in them → subtract the increase.</li>
+    <li><b>More payables</b> = you held on to cash you owe → add the increase.</li>
+  </ul>
+  <p>Shortcut: an asset going up uses cash (minus). A liability going up saves cash (plus).</p>
+  <div class="ex"><p><b>Example:</b> profit before tax 100, depreciation 20, interest expense 0. Receivables up 15, payables up 5. Cash generated = 100 + 20 − 15 + 5 = 110.</p></div>
+</div>
+
+<div class="exp">
+  <span class="chap">Ch 7 · Break-even</span>
+  <h3>How many do I need to sell to stop losing money?</h3>
+  <p>Each sale brings in the price but also costs the variable cost. What's left over, the <b>contribution</b>, chips away at the fixed costs. Once enough units have chipped away all the fixed costs, you break even. Every unit after that is profit equal to its contribution.</p>
+  <div class="ex"><p><b>Example:</b> lemonade at 3 a cup, ingredients 1 a cup, stall rent 100. Contribution = 2. Break-even = 100 ÷ 2 = 50 cups. If you plan to sell 80, the margin of safety is 30 cups and profit is 30 × 2 = 60.</p></div>
+  <p>You don't need to memorise the formula. Write "revenue = costs": 3b = 100 + 1b, so 2b = 100, b = 50.</p>
+</div>
+
+<div class="exp">
+  <span class="chap">Ch 7 · Operating gearing</span>
+  <h3>High fixed costs make profit swing harder</h3>
+  <p>Renting a machine raises fixed costs but cuts variable cost per unit. Now each sale earns more contribution, but you need more sales to break even. If sales are good, profit jumps; if sales are poor, losses come quicker. That trade-off is <b>operating gearing</b>.</p>
+  <div class="ex"><p><b>Basket example from the slides:</b> without the machine, profit at 500/1000/1500 baskets is 500/1,500/2,500. With the machine it is 500/4,000/7,500. Same profit at 500, much more sensitive above it.</p></div>
+</div>
+
+<div class="exp">
+  <span class="chap">Ch 7 · Relevant and opportunity costs</span>
+  <h3>Only look at what changes because of the decision</h3>
+  <p>Money already spent is gone whatever you choose (sunk), so it can't help you decide. Costs that are the same under every option cancel out. What's left: future costs that differ, plus the <b>opportunity cost</b>, i.e. what you give up by not using the resource in its next best way.</p>
+  <div class="ex"><p><b>Example:</b> you own material bought for 80 a unit. Today you could sell it for 100. Using it in a job really costs you 100 (the sale you give up), not 80.</p></div>
+</div>
+
+<div class="exp">
+  <span class="chap">Ch 7 · Scarce resources</span>
+  <h3>When something runs out, rank by "money per unit of the scarce thing"</h3>
+  <p>If machine hours are limited, the best product is not the one with the biggest contribution per unit; it's the one that earns most <b>per machine hour</b>. Fill demand for the best one first, then the next, until the hours run out.</p>
+  <div class="ex"><p><b>Example:</b> A earns 20 and takes 4 hours (5/hour). B earns 12 and takes 2 hours (6/hour). With limited hours, make B first even though A earns more per unit.</p></div>
+</div>
+
+<div class="exp">
+  <span class="chap">Ch 8 · Overheads and ABC</span>
+  <h3>Sharing out the bills you can't pin to one job</h3>
+  <p>Rent, heating and the supervisor's salary serve every job. To give each job a fair share you need something measurable that roughly tracks how much each job "used" the overheads, like labour hours. Overhead rate = total overheads ÷ total hours. A job that takes 10 hours gets 10 × the rate. There is no single correct basis, only reasonable ones.</p>
+  <p><b>ABC</b> does the same but in several piles, each split by what actually causes that cost: set-up costs by number of set-ups, inspection costs by number of inspections, and so on.</p>
+  <div class="ex"><p><b>Example:</b> overheads 10,000, 1,000 labour hours → 10 per hour. A 3-hour repair with 15 materials and 60 labour costs 15 + 60 + 30 = 105.</p></div>
+  <p><b>Don't mix the two splits.</b> Direct/indirect asks "can I trace it to this job?". Fixed/variable asks "does it change with volume?".</p>
+</div>
+
+<div class="exp">
+  <span class="chap">Ch 10 · NPV and discounting</span>
+  <h3>A krone today is worth more than a krone next year</h3>
+  <p>If the bank pays 10%, 100 today becomes 110 in a year. So 110 next year is "worth" only 100 today. <b>Discounting</b> runs that backwards: divide a future amount by (1 + r) once for every year you wait. Add up all the discounted cash flows, minus the cost today, and you get the <b>NPV</b>: how much richer the project makes the owners in today's money. Positive = do it.</p>
+  <div class="ex"><p><b>Example:</b> pay 100 now, get 60 in year 1 and 60 in year 2, r = 10%. PVs: 60 ÷ 1.1 = 54.55; 60 ÷ 1.21 = 49.59. NPV = −100 + 54.55 + 49.59 = 4.13 → accept.</p></div>
+</div>
+
+<div class="exp">
+  <span class="chap">Ch 10 · IRR</span>
+  <h3>The project's own interest rate</h3>
+  <p>Push the discount rate up and the NPV shrinks. The rate at which NPV hits exactly zero is the <b>IRR</b>. If the IRR beats your cost of capital, the project earns more than your money costs. Quick check without solving: if NPV at your cost of capital is positive, the IRR must be higher than that rate.</p>
+  <p>Catch: IRR is a percentage, so it ignores size. 25% on 5 million can add less wealth than 20% on 15 million.</p>
+  <div class="ex"><p><b>Example:</b> the previous project (−100, 60, 60) has NPV 4.13 at 10%, so its IRR is above 10% (it is about 13.1%).</p></div>
+</div>
+
+<div class="exp">
+  <span class="chap">Ch 10 · Residual income</span>
+  <h3>Accounting profit minus a "rent" on the money tied up</h3>
+  <p>Each year, the project's profit has to pay a charge for the capital it still ties up (the machine's book value, stock, unpaid customer invoices) at the cost of capital. What's left is <b>residual income</b>. The neat result (Lücke–Preinreich): discount all the residual incomes and you get exactly the NPV. The advantage is you can see value created period by period, from normal accounts.</p>
+  <div class="ex"><p><b>Example:</b> machine 100, lasts 2 years, no residual, cash in 60 each year, r = 10%. Depreciation 50 → net income 10 each year. Year 1 RI = 10 − 10% × 100 = 0. Year 2 RI = 10 − 10% × 50 = 5. PV = 0 + 5 ÷ 1.21 = 4.13 = the NPV above.</p></div>
+</div>
+
+<div class="exp">
+  <span class="chap">Ch 1 · Information asymmetry</span>
+  <h3>Why a trustworthy report saves the entrepreneur money</h3>
+  <p>An investor who can't verify the project assumes it might be the bad case, so values it lower. To get the same cash back, they demand a bigger slice. A reliable report lets them value it at the true (higher) value and accept a smaller slice. The difference in slice, times the true value, is what good accounting information is worth to the entrepreneur.</p>
+  <div class="ex"><p><b>Example:</b> needs 5 from investor; true value 15. Trusted: slice = 5/15 = 33.3%. Not trusted, expected value 11.8: slice = 5/11.8 = 42.4%. Benefit = (42.4% − 33.3%) × 15 ≈ 1.36.</p></div>
+</div>
+
+<h2>Watch-outs</h2>
+<p>A few points that tend to cost marks. Several came up in your own submitted reading answers, so they are worth fixing now.</p>
+<div class="grid2">
+  <div class="card"><h4>Accounting vs finance</h4><p>Not about daily vs annual. Accounting records, analyses and communicates financial information. Finance chooses and judges forms of financing (cost, benefit, risk).</p></div>
+  <div class="card"><h4>Relevance</h4><p>Means "able to change a decision" (predict or confirm), plus materiality. It does not mean "only on the topic asked".</p></div>
+  <div class="card"><h4>Buying on credit</h4><p>Cash does not change. The asset goes up and trade payables go up.</p></div>
+  <div class="card"><h4>Going concern</h4><p>Assume the business carries on for the foreseeable future, so assets are not valued at fire-sale prices.</p></div>
+  <div class="card"><h4>SFP order</h4><p>Standard layout lists non-current assets first, then current.</p></div>
+  <div class="card"><h4>State vs flow</h4><p>SFP = a snapshot at one moment. Income statement and cash flow statement = movie over a period.</p></div>
+  <div class="card"><h4>Owner withdrawals</h4><p>Cash or stock taken by owners reduces equity directly. It is not an expense.</p></div>
+  <div class="card"><h4>Interest in NPV</h4><p>Never subtract interest payments as a project cash flow. The discount rate already covers it.</p></div>
+</div>
+</div>
+
+<!-- ================= PART 3 PRACTICE ================= -->
+<div id="practice" role="tabpanel" aria-labelledby="tab-practice" hidden>
+<h2>Part 3 · Practice questions</h2>
+<p>New numbers, same style as your assignments. Questions tagged <b>Book</b> are the end-of-chapter questions from your textbook, with the page number. Try each one on paper first, then open the answer. Tick "Got it" when you get it right; your ticks stay in this browser. Whole numbers unless the question says otherwise.</p>
+<p class="progress" id="progress-all"></p>
+<div class="tools"><button type="button" id="close-all">Close all answers</button><button type="button" id="reset-ticks">Clear my ticks</button></div>
+<ul class="jump">
+  <li><a href="#p1">Ch 1</a></li><li><a href="#p2">Ch 2</a></li><li><a href="#p3">Ch 3</a></li><li><a href="#p4">Double entry</a></li><li><a href="#p5">Ch 5</a></li><li><a href="#p7">Ch 7</a></li><li><a href="#p8">Ch 8</a></li><li><a href="#p10">Ch 10</a></li>
+</ul>
+
+<!-- CH1 -->
+<section class="subject" id="p1">
+  <span class="chap">Chapter 1</span><h3>Introduction to accounting and finance</h3><span class="progress" data-prog="p1"></span>
+  <div class="qs">
+  <div class="q" data-id="1-1"><div class="qhead"><span class="lvl e">Easy</span><span class="qn">1.1</span></div>
+    <p>Name the two fundamental qualities of useful accounting information and the threshold linked to one of them. Then list the three characteristics of faithful representation.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p class="final">Relevance (with the materiality threshold) and faithful representation.</p>
+      <p>Faithful representation: complete, neutral (unbiased), free from error.</p>
+      <p>Materiality: information is material if leaving it out or misstating it would change a user's decision.</p>
+    </div></details></div>
+
+  <div class="q" data-id="1-2"><div class="qhead"><span class="lvl m">Medium</span><span class="qn">1.2</span></div>
+    <p>For each report, say whether it is financial or managerial accounting, and why: (a) the annual report sent to shareholders and the tax authority; (b) a monthly forecast of product costs for the production manager; (c) a bank asks for last year's balance sheet before giving a loan.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>(a) Financial: for outsiders, backward-looking, regulated, annual.</p>
+      <p>(b) Managerial: for insiders, forward-looking, monthly, no fixed format.</p>
+      <p>(c) Financial: the bank is a lender, an outside user.</p>
+    </div></details></div>
+
+  <div class="q" data-id="1-3"><div class="qhead"><span class="lvl h">Hard</span><span class="qn">1.3</span></div>
+    <p>An entrepreneur needs an investment I = 8,000,000 and has equity EQ = 3,000,000. If good, the project is worth H = 12,000,000 (probability p = 25%); otherwise L = 9,000,000.</p>
+    <p>(a) How much must the new investor provide? (b) Share α<sub>H</sub> demanded with a perfectly reliable report. (c) Share α<sub>p</sub> without a reliable report. (d) The entrepreneur's gross benefit from the reliable report (true value is H). Round shares to three decimals and give the benefit as a whole number.</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>(a) 8,000,000 − 3,000,000 = <b>5,000,000</b>.</p>
+      <p>(b) α<sub>H</sub> × 12,000,000 = 5,000,000 → α<sub>H</sub> = <b>0.417</b> (41.7%).</p>
+      <p>(c) Expected value = 0.25 × 12,000,000 + 0.75 × 9,000,000 = 9,750,000. α<sub>p</sub> = 5,000,000 ÷ 9,750,000 = <b>0.513</b> (51.3%).</p>
+      <p>(d) Benefit = (α<sub>p</sub> − α<sub>H</sub>) × H = (0.51282 − 0.41667) × 12,000,000 = <b>1,153,846</b>. Without the report the investor would get 6,153,846 of the true value instead of 5,000,000.</p>
+      <p>Check the direction: a higher p or higher L shrinks the benefit; a bigger I or smaller EQ grows it.</p>
+    </div></details></div>
+  <div class="q" data-id="b1-1"><div class="qhead"><span class="lvl e">Easy</span><span class="lvl b">Book</span><span class="qn">CRQ 1.1 · p. 22</span></div>
+    <p>Accounting is sometimes called "the language of business". Why? Is it a good description?</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>Businesses describe their position and performance in accounting terms (profit, assets, cash flow), and managers, investors and lenders use those terms to communicate. Like a language it has rules and conventions that users must learn. But it is only part of the picture: it mostly covers what can be measured in money and leaves out things like staff skills and customer satisfaction.</p>
+    </div></details></div>
+  <div class="q" data-id="b1-2"><div class="qhead"><span class="lvl m">Medium</span><span class="lvl b">Book</span><span class="qn">CRQ 1.4 · p. 22</span></div>
+    <p>Financial statements reflect past events. How can they help with decisions, which are always about the future?</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>Past results are often a good guide to the future: they show trends, how well managers have performed, and a starting point for forecasts (relevance: predictive and confirmatory value). They also let users check whether earlier forecasts came true.</p>
+    </div></details></div>
+  </div>
+</section>
+
+<!-- CH2 -->
+<section class="subject" id="p2">
+  <span class="chap">Chapter 2</span><h3>Financial position</h3><span class="progress" data-prog="p2"></span>
+  <div class="qs">
+  <div class="q" data-id="2-1"><div class="qhead"><span class="lvl e">Easy</span><span class="qn">2.1</span></div>
+    <p>Which of these can appear as an asset on the SFP? (a) a brand the firm built itself; (b) a patent bought from another firm; (c) a highly skilled workforce; (d) a delivery van the firm bought; (e) money owed by a customer for a credit sale; (f) the public road outside the shop.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p class="final">(b), (d), (e) are assets.</p>
+      <p>(a) cannot be measured reliably in money (not acquired in an arm's-length deal). (c) not controlled and not measurable. (f) benefits are equally available to others, and not controlled.</p>
+    </div></details></div>
+
+  <div class="q" data-id="2-2"><div class="qhead"><span class="lvl e">Easy</span><span class="qn">2.2</span></div>
+    <p>Classify as current asset, non-current asset, current liability or non-current liability: inventories; a loan repayable in 5 years; a bank overdraft; trade payables; machinery; prepaid rent; accrued wages.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>Current assets: inventories, prepaid rent. Non-current asset: machinery.</p>
+      <p>Current liabilities: bank overdraft, trade payables, accrued wages. Non-current liability: 5-year loan.</p>
+    </div></details></div>
+
+  <div class="q" data-id="2-3"><div class="qhead"><span class="lvl m">Medium</span><span class="qn">2.3</span></div>
+    <p>A new business starts with cash 10,000 from the owner. Then: (1) buys inventory on credit 4,000; (2) buys a van for cash 6,000; (3) sells inventory that cost 3,000 for 5,000 cash; (4) pays suppliers 2,500; (5) owner withdraws 1,000 cash; (6) borrows 8,000 long-term. Prepare the closing SFP.</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>Cash: 10,000 − 6,000 + 5,000 − 2,500 − 1,000 + 8,000 = 13,500. Inventory: 4,000 − 3,000 = 1,000. Profit on sale: 2,000.</p>
+      <div class="tbl"><table>
+        <tr><th>Assets</th><th class="n"></th><th>Equity and liabilities</th><th class="n"></th></tr>
+        <tr><td>Van</td><td class="n">6,000</td><td>Equity (10,000 + 2,000 − 1,000)</td><td class="n">11,000</td></tr>
+        <tr><td>Inventories</td><td class="n">1,000</td><td>Borrowings (non-current)</td><td class="n">8,000</td></tr>
+        <tr><td>Cash</td><td class="n">13,500</td><td>Trade payables (4,000 − 2,500)</td><td class="n">1,500</td></tr>
+        <tr class="tot"><td>Total</td><td class="n">20,500</td><td>Total</td><td class="n">20,500</td></tr>
+      </table></div>
+    </div></details></div>
+
+  <div class="q" data-id="2-4"><div class="qhead"><span class="lvl m">Medium</span><span class="qn">2.4</span></div>
+    <p>At year end, assets are 90,000 and liabilities 35,000. Equity at the start of the year was 40,000 and the owner put in another 5,000 during the year (no withdrawals). What was the profit for the year?</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>Equity at end = 90,000 − 35,000 = 55,000. Profit = 55,000 − 40,000 − 5,000 = <b>10,000</b>.</p>
+    </div></details></div>
+
+  <div class="q" data-id="2-5"><div class="qhead"><span class="lvl h">Hard</span><span class="qn">2.5</span></div>
+    <p>Like Paul's gift-wrap business. Start: cash 500. Day 1: buys paper for 400 cash, sells half of it for 300 cash. Day 2: buys paper for 200 cash, sells all paper held for 600 cash. For each day give: closing cash, profit, inventories, equity. Then explain how you can check your answer.</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p><b>Day 1:</b> cash 500 − 400 + 300 = <b>400</b>. Cost of sales = half of 400 = 200. Profit = 300 − 200 = <b>100</b>. Inventories <b>200</b>. Equity 500 + 100 = <b>600</b> (= assets 400 + 200).</p>
+      <p><b>Day 2:</b> cash 400 − 200 + 600 = <b>800</b>. Cost of sales = 200 (left from day 1) + 200 = 400. Profit = 600 − 400 = <b>200</b>. Inventories <b>0</b>. Equity 600 + 200 = <b>800</b>.</p>
+      <p>Check: the change in equity each day equals that day's profit, and total assets equal equity (no liabilities).</p>
+    </div></details></div>
+  <div class="q" data-id="b2-1"><div class="qhead"><span class="lvl e">Easy</span><span class="lvl b">Book</span><span class="qn">CRQ 2.1 · p. 58</span></div>
+    <p>An owner says: "My equity is my major asset, so it should be shown as an asset on the statement of financial position." How would you explain the mistake?</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>The SFP is drawn up from the <b>business's</b> point of view (business entity convention). Equity is what the business owes its owner, so to the business it is a <b>claim</b>, shown with the liabilities. It may be an asset to the owner personally, but not to the business.</p>
+    </div></details></div>
+  <div class="q" data-id="b2-2"><div class="qhead"><span class="lvl m">Medium</span><span class="lvl b">Book</span><span class="qn">Ex 2.2 · p. 59</span></div>
+    <p>Helen starts with £40 cash. Day 1: buys 80 cartons at £0.50 cash, sells 70 at £0.80. Day 2: buys 60 at £0.50, sells 65 at £0.80. Day 3: buys 60 at £0.50, sells 20 at £0.80 and the rest at £0.40. For each day give closing cash, profit, closing inventories and equity. (two decimals)</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p><b>Day 1:</b> cash 40 − 40 + 56 = <b>56.00</b>. Cost of sales 70 × 0.50 = 35. Profit <b>21.00</b>. Inventories 10 × 0.50 = <b>5.00</b>. Equity 40 + 21 = <b>61.00</b>.</p><p><b>Day 2:</b> cash 56 − 30 + 52 = <b>78.00</b>. Cost of sales 65 × 0.50 = 32.50. Profit <b>19.50</b>. Inventories 5 cartons = <b>2.50</b>. Equity <b>80.50</b>.</p><p><b>Day 3:</b> 65 cartons held. Sales 20 × 0.80 + 45 × 0.40 = 34. Cash 78 − 30 + 34 = <b>82.00</b>. Cost of sales 65 × 0.50 = 32.50. Profit <b>1.50</b>. Inventories <b>0</b>. Equity <b>82.00</b> (= cash).</p>
+    </div></details></div>
+  <div class="q" data-id="b2-3"><div class="qhead"><span class="lvl m">Medium</span><span class="lvl b">Book</span><span class="qn">Ex 2.4 · p. 59</span></div>
+    <p>Crafty Engineering (£000): trade payables 86, motor vehicles 38, long-term borrowing 260, equipment and tools 207, short-term borrowings 116, inventories 153, property 320, trade receivables 185. One item is missing. Find it and total the standard-layout SFP. What stands out?</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <div class="tbl"><table><tr><td>Non-current assets: property, equipment, vehicles</td><td class="n">565</td></tr><tr><td>Current assets: inventories, receivables</td><td class="n">338</td></tr><tr class="tot"><td>Total assets</td><td class="n">903</td></tr><tr><td>Equity (missing item)</td><td class="n">441</td></tr><tr><td>Non-current liability: long-term borrowing</td><td class="n">260</td></tr><tr><td>Current liabilities: payables 86 + short-term borrowings 116</td><td class="n">202</td></tr><tr class="tot"><td>Total equity and liabilities</td><td class="n">903</td></tr></table></div><p>No cash, and heavy reliance on borrowing (376 of 903). Current assets (338) cover current liabilities (202), but much of them is inventory.</p>
+    </div></details></div>
+  <div class="q" data-id="b2-4"><div class="qhead"><span class="lvl h">Hard</span><span class="lvl b">Book</span><span class="qn">Ex 2.5 · p. 60</span></div>
+    <p>Start of week: property 145,000; furniture and fittings 63,000; inventories 28,000; trade receivables 33,000; equity 203,000; bank overdraft 43,000; trade payables 23,000. During the week: (1) sold inventories costing 8,000 for 11,000 cash; (2) sold inventories costing 17,000 for 23,000 on credit; (3) received 18,000 from receivables; (4) owners put in 100,000 cash; (5) owners brought in a van worth 10,000; (6) bought inventories on credit 14,000; (7) paid payables 13,000. Prepare the closing SFP.</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>Bank: −43,000 + 11,000 + 18,000 + 100,000 − 13,000 = <b>+73,000</b> (overdraft cleared, now cash). Inventories 28,000 − 8,000 − 17,000 + 14,000 = 17,000. Receivables 33,000 + 23,000 − 18,000 = 38,000. Payables 23,000 + 14,000 − 13,000 = 24,000. Equity 203,000 + 3,000 + 6,000 profit + 100,000 + 10,000 = 322,000.</p><div class="tbl"><table><tr><td>Property</td><td class="n">145,000</td></tr><tr><td>Furniture and fittings</td><td class="n">63,000</td></tr><tr><td>Motor van</td><td class="n">10,000</td></tr><tr><td>Inventories</td><td class="n">17,000</td></tr><tr><td>Trade receivables</td><td class="n">38,000</td></tr><tr><td>Cash at bank</td><td class="n">73,000</td></tr><tr class="tot"><td>Total assets</td><td class="n">346,000</td></tr><tr><td>Equity</td><td class="n">322,000</td></tr><tr><td>Trade payables</td><td class="n">24,000</td></tr><tr class="tot"><td>Total equity and liabilities</td><td class="n">346,000</td></tr></table></div>
+    </div></details></div>
+  </div>
+</section>
+
+<!-- CH3 -->
+<section class="subject" id="p3">
+  <span class="chap">Chapter 3</span><h3>Financial performance</h3><span class="progress" data-prog="p3"></span>
+  <div class="qs">
+  <div class="q" data-id="3-1"><div class="qhead"><span class="lvl e">Easy</span><span class="qn">3.1</span></div>
+    <p>Opening inventories 12,000, purchases 50,000, closing inventories 15,000, sales revenue 80,000. Find cost of sales and gross profit.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>Cost of sales = 12,000 + 50,000 − 15,000 = <b>47,000</b>. Gross profit = 80,000 − 47,000 = <b>33,000</b>.</p>
+    </div></details></div>
+
+  <div class="q" data-id="3-2"><div class="qhead"><span class="lvl e">Easy</span><span class="qn">3.2</span></div>
+    <p>Year end is 31 December. In December a customer pays 1,200 in advance for goods delivered in January. How much revenue is recognised in December, and what appears on the SFP?</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p class="final">Revenue in December: 0.</p>
+      <p>Control of the goods has not passed. Cash rises by 1,200 and a liability of 1,200 (the obligation to deliver) is recorded. This is the "cash but no revenue" case.</p>
+    </div></details></div>
+
+  <div class="q" data-id="3-3"><div class="qhead"><span class="lvl m">Medium</span><span class="qn">3.3</span></div>
+    <p>(a) Annual rent is 12,000; 15,000 was paid during the year, covering 15 months. (b) Electricity used in the year was 4,800; 4,200 was paid. For each, give the expense and the SFP item with its amount and type.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>(a) Rent expense <b>12,000</b>; prepaid expense <b>3,000</b> (current asset).</p>
+      <p>(b) Electricity expense <b>4,800</b>; accrued expense <b>600</b> (current liability).</p>
+    </div></details></div>
+
+  <div class="q" data-id="3-4"><div class="qhead"><span class="lvl m">Medium</span><span class="qn">3.4</span></div>
+    <p>A machine costs 50,000, delivery 2,000, installation 3,000. Residual value 5,000, life 5 years, straight-line. It was bought on 1 April; year end 31 December (use months). Find the annual depreciation, the charge for the first year, and the carrying amount at the first year end.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>Cost = 50,000 + 2,000 + 3,000 = 55,000. Annual = (55,000 − 5,000) ÷ 5 = <b>10,000</b>.</p>
+      <p>First year = 10,000 × 9/12 = <b>7,500</b>. Carrying amount = 55,000 − 7,500 = <b>47,500</b>.</p>
+    </div></details></div>
+
+  <div class="q" data-id="3-5"><div class="qhead"><span class="lvl m">Medium</span><span class="qn">3.5</span></div>
+    <p>Equipment costs 40,000 and is depreciated at 30% reducing balance. Find the depreciation charge for years 1–3 and the carrying amount at the end of year 3.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>Year 1: 30% × 40,000 = <b>12,000</b> → 28,000. Year 2: 30% × 28,000 = <b>8,400</b> → 19,600. Year 3: 30% × 19,600 = <b>5,880</b> → <b>13,720</b>.</p>
+    </div></details></div>
+
+  <div class="q" data-id="3-6"><div class="qhead"><span class="lvl h">Hard</span><span class="qn">3.6</span></div>
+    <p>A machine costs 64,000 and should be worth 4,000 after 4 years. What reducing-balance rate achieves this? Show the depreciation pattern.</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>P = 1 − (4,000 / 64,000)^(1/4) = 1 − (1/16)^(1/4) = 1 − 0.5 = <b>50%</b>.</p>
+      <p>64,000 → −32,000 → 32,000 → −16,000 → 16,000 → −8,000 → 8,000 → −4,000 → <b>4,000</b>.</p>
+    </div></details></div>
+
+  <div class="q" data-id="3-7"><div class="qhead"><span class="lvl h">Hard</span><span class="qn">3.7</span></div>
+    <p>1 March: buy 2,000 units at 5. 15 March: buy 3,000 units at 6. 25 March: sell 4,000 units at 9. Compute cost of sales, closing inventory and gross profit under FIFO, LIFO and AVCO. Which is allowed under IFRS, and which shows the highest profit and why?</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>Sales = 4,000 × 9 = 36,000. Total goods = 10,000 + 18,000 = 28,000 for 5,000 units.</p>
+      <div class="tbl"><table>
+        <tr><th></th><th class="n">FIFO</th><th class="n">LIFO</th><th class="n">AVCO</th></tr>
+        <tr><td>Cost of sales</td><td class="n">22,000</td><td class="n">23,000</td><td class="n">22,400</td></tr>
+        <tr><td>Closing inventory</td><td class="n">6,000</td><td class="n">5,000</td><td class="n">5,600</td></tr>
+        <tr class="tot"><td>Gross profit</td><td class="n">14,000</td><td class="n">13,000</td><td class="n">13,600</td></tr>
+      </table></div>
+      <p>FIFO: 2,000 × 5 + 2,000 × 6. LIFO: 3,000 × 6 + 1,000 × 5. AVCO: average 28,000 ÷ 5,000 = 5.60.</p>
+      <p>IFRS allows FIFO and AVCO, not LIFO. FIFO shows the highest profit because prices are rising and the older, cheaper costs go to cost of sales.</p>
+    </div></details></div>
+
+  <div class="q" data-id="3-8"><div class="qhead"><span class="lvl h">Hard</span><span class="qn">3.8</span></div>
+    <p>For the year: credit sales 120,000; cost of those goods 60,000. A customer owing 3,000 has gone bankrupt. Wages paid 20,000 and 2,000 still owed at year end. Rent paid 18,000, of which 3,000 covers next year. Depreciation 5,000. Interest on a loan 1,500. Prepare the income statement and name the SFP items created by the adjustments.</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <div class="tbl"><table>
+        <tr><td>Sales revenue</td><td class="n">120,000</td></tr>
+        <tr><td>Cost of sales</td><td class="n">-60,000</td></tr>
+        <tr class="tot"><td>Gross profit</td><td class="n">60,000</td></tr>
+        <tr><td>Bad debt</td><td class="n">-3,000</td></tr>
+        <tr><td>Wages (20,000 + 2,000)</td><td class="n">-22,000</td></tr>
+        <tr><td>Rent (18,000 − 3,000)</td><td class="n">-15,000</td></tr>
+        <tr><td>Depreciation</td><td class="n">-5,000</td></tr>
+        <tr class="tot"><td>Operating profit</td><td class="n">15,000</td></tr>
+        <tr><td>Interest</td><td class="n">-1,500</td></tr>
+        <tr class="tot"><td>Profit for the period</td><td class="n">13,500</td></tr>
+      </table></div>
+      <p>SFP: accrued wages 2,000 (current liability), prepaid rent 3,000 (current asset), receivables reduced by 3,000.</p>
+    </div></details></div>
+  <div class="q" data-id="b3-1"><div class="qhead"><span class="lvl e">Easy</span><span class="lvl b">Book</span><span class="qn">Ex 3.1 · p. 93</span></div>
+    <p>Comment on: (a) "Equity only changes when owners put cash in or take it out." (b) "An accrued expense relates to next year." (c) "Unless we depreciate this asset we can't replace it." (d) "No point depreciating the factory: it is rising in value."</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>(a) False: profits raise equity and losses reduce it. (b) False: it relates to <b>this</b> period but hasn't been paid yet; a prepaid expense relates to next year. (c) False: depreciation is an allocation of cost and puts no cash aside. (d) False: buildings wear out and have finite lives, so they are depreciated; any rise in value relates mainly to the land, and depreciation is allocation, not valuation.</p>
+    </div></details></div>
+  <div class="q" data-id="b3-2"><div class="qhead"><span class="lvl m">Medium</span><span class="lvl b">Book</span><span class="qn">Ex 3.3 · p. 94</span></div>
+    <p>No opening balances. Fill in (a)–(f):</p><div class="tbl"><table><tr><th>Item</th><th class="n">Paid/received</th><th class="n">Expense/revenue</th><th class="n">Prepaid</th><th class="n">Accrued/deferred</th></tr><tr><td>Rent payable</td><td class="n">10,000</td><td class="n">(a)</td><td class="n">1,000</td><td class="n"></td></tr><tr><td>Rates and insurance</td><td class="n">5,000</td><td class="n">(b)</td><td class="n"></td><td class="n">1,000</td></tr><tr><td>General expenses</td><td class="n">(c)</td><td class="n">6,000</td><td class="n">1,000</td><td class="n"></td></tr><tr><td>Interest on borrowings</td><td class="n">3,000</td><td class="n">2,500</td><td class="n">(d)</td><td class="n"></td></tr><tr><td>Salaries</td><td class="n">(e)</td><td class="n">9,000</td><td class="n"></td><td class="n">3,000</td></tr><tr><td>Rent receivable</td><td class="n">(f)</td><td class="n">1,500</td><td class="n"></td><td class="n">1,500</td></tr></table></div>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>(a) 10,000 − 1,000 = <b>9,000</b>. (b) 5,000 + 1,000 = <b>6,000</b>. (c) 6,000 + 1,000 = <b>7,000</b>. (d) 3,000 − 2,500 = <b>500</b>. (e) 9,000 − 3,000 = <b>6,000</b>. (f) 1,500 + 1,500 = <b>3,000</b> (half is revenue received in advance, a liability).</p>
+    </div></details></div>
+  <div class="q" data-id="b3-3"><div class="qhead"><span class="lvl h">Hard</span><span class="lvl b">Book</span><span class="qn">Ex 3.2 · p. 93</span></div>
+    <p>Singh Enterprises, year end 31 December, straight-line. 1 Jan 2018: machine 1 for 10,000 (life 4 years, residual 2,000). 1 Jan 2019: machine 2 for 15,000 (life 5 years, residual 2,500). 31 Dec 2020: machine 1 sold for 3,000. Show the income statement and SFP extracts for 2018–2020.</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <div class="tbl"><table><tr><th></th><th class="n">2018</th><th class="n">2019</th><th class="n">2020</th></tr><tr><td>Depreciation expense</td><td class="n">2,000</td><td class="n">4,500</td><td class="n">4,500</td></tr><tr><td>Loss on disposal</td><td class="n">–</td><td class="n">–</td><td class="n">1,000</td></tr><tr><td>Machinery at cost</td><td class="n">10,000</td><td class="n">25,000</td><td class="n">15,000</td></tr><tr><td>Accumulated depreciation</td><td class="n">(2,000)</td><td class="n">(6,500)</td><td class="n">(5,000)</td></tr><tr class="tot"><td>Carrying amount</td><td class="n">8,000</td><td class="n">18,500</td><td class="n">10,000</td></tr></table></div><p>Machine 1: 2,000 a year. Machine 2: 2,500 a year. At 31 Dec 2020 machine 1 has carrying amount 10,000 − 6,000 = 4,000, sold for 3,000 → loss 1,000. After the sale only machine 2 remains: cost 15,000, depreciation 2 × 2,500.</p>
+    </div></details></div>
+  </div>
+</section>
+
+<!-- DEB -->
+<section class="subject" id="p4">
+  <span class="chap">Excurse</span><h3>Double-entry bookkeeping</h3><span class="progress" data-prog="p4"></span>
+  <div class="qs">
+  <div class="q" data-id="4-1"><div class="qhead"><span class="lvl e">Easy</span><span class="qn">4.1</span></div>
+    <p>Which side records: (a) an increase in cash; (b) an increase in a loan; (c) an increase in wages expense; (d) an increase in sales revenue; (e) a decrease in trade payables?</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>(a) <span class="dr">Debit</span> (b) <span class="cr">Credit</span> (c) <span class="dr">Debit</span> (d) <span class="cr">Credit</span> (e) <span class="dr">Debit</span></p>
+    </div></details></div>
+
+  <div class="q" data-id="4-2"><div class="qhead"><span class="lvl m">Medium</span><span class="qn">4.2</span></div>
+    <p>Give the debit and credit entries: (1) owner puts 10,000 cash into the business; (2) buys inventory on credit 2,000; (3) pays wages 500 cash; (4) sells goods that cost 1,200 for 2,000 on credit; (5) receives 1,500 from that customer; (6) borrows 3,000 from the bank.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <div class="tbl"><table>
+        <tr><th>#</th><th>Debit</th><th>Credit</th><th class="n">Amount</th></tr>
+        <tr><td>1</td><td class="dr">Cash</td><td class="cr">Equity</td><td class="n">10,000</td></tr>
+        <tr><td>2</td><td class="dr">Inventories</td><td class="cr">Trade payables</td><td class="n">2,000</td></tr>
+        <tr><td>3</td><td class="dr">Wages</td><td class="cr">Cash</td><td class="n">500</td></tr>
+        <tr><td>4a</td><td class="dr">Trade receivables</td><td class="cr">Sales revenue</td><td class="n">2,000</td></tr>
+        <tr><td>4b</td><td class="dr">Cost of sales</td><td class="cr">Inventories</td><td class="n">1,200</td></tr>
+        <tr><td>5</td><td class="dr">Cash</td><td class="cr">Trade receivables</td><td class="n">1,500</td></tr>
+        <tr><td>6</td><td class="dr">Cash</td><td class="cr">Borrowings</td><td class="n">3,000</td></tr>
+      </table></div>
+      <p>A sale on credit needs two pairs: one for the revenue, one to move the goods' cost from inventory to cost of sales.</p>
+    </div></details></div>
+
+  <div class="q" data-id="4-3"><div class="qhead"><span class="lvl h">Hard</span><span class="qn">4.3</span></div>
+    <p>Using your entries from 4.2: (a) what is the cash balance? (b) Do the debit and credit balances agree? (c) What is the profit, and which entries close it to equity? (d) On 1 December the business also paid 1,200 rent for December–February; year end 31 December. Give the entries for the payment and the year-end adjustment.</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>(a) Cash = 10,000 − 500 + 1,500 + 3,000 = <b>14,000</b> (debit balance).</p>
+      <p>(b) Debit balances: cash 14,000, inventories 800, receivables 500, wages 500, cost of sales 1,200 = 17,000. Credit balances: equity 10,000, payables 2,000, sales 2,000, borrowings 3,000 = 17,000. They agree.</p>
+      <p>(c) Profit = 2,000 − 1,200 − 500 = <b>300</b>. Revenue and expenses go to the income statement account; its balancing figure 300 sits on the debit side, and the transfer is <span class="dr">Dr Income statement 300</span> / <span class="cr">Cr Equity 300</span>. Equity becomes 10,300.</p>
+      <p>(d) Payment: <span class="dr">Dr Rent 1,200</span> / <span class="cr">Cr Cash 1,200</span>. At year end only 400 belongs to December: <span class="dr">Dr Income statement 400</span> / <span class="cr">Cr Rent 400</span>, and the remaining 800 debit balance on the rent account is a prepaid expense (current asset).</p>
+    </div></details></div>
+  </div>
+</section>
+
+<!-- CH5 -->
+<section class="subject" id="p5">
+  <span class="chap">Chapter 5</span><h3>Cash flows</h3><span class="progress" data-prog="p5"></span>
+  <div class="qs">
+  <div class="q" data-id="5-1"><div class="qhead"><span class="lvl e">Easy</span><span class="qn">5.1</span></div>
+    <p>Where does each go (operating, investing or financing), following the course layout? (a) buy a machine; (b) issue loan notes; (c) sell an old van; (d) tax paid; (e) interest paid; (f) repay a long-term loan.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>(a) Investing (c) Investing. (b) Financing (f) Financing. (d) Operating (e) Operating.</p>
+      <p>In the course examples, dividends paid are also shown in the operating section.</p>
+    </div></details></div>
+
+  <div class="q" data-id="5-2"><div class="qhead"><span class="lvl e">Easy</span><span class="qn">5.2</span></div>
+    <p>Give two reasons a profitable business can run out of cash.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>Sales on credit raise profit but no cash arrives until customers pay. Buying non-current assets takes cash now but only hits profit slowly through depreciation. Also: building up inventory, repaying loans, paying dividends.</p>
+    </div></details></div>
+
+  <div class="q" data-id="5-3"><div class="qhead"><span class="lvl m">Medium</span><span class="qn">5.3</span></div>
+    <p>Profit before tax (after interest) 80; depreciation 20; interest expense 4. Inventories 30 → 36; trade receivables 25 → 21; trade payables 18 → 15. Interest paid 4, tax paid 15, dividends paid 10. Find cash generated from operations and net cash from operating activities.</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <div class="tbl"><table>
+        <tr><td>Profit before tax</td><td class="n">80</td></tr>
+        <tr><td>+ Depreciation</td><td class="n">20</td></tr>
+        <tr><td>+ Interest expense</td><td class="n">4</td></tr>
+        <tr><td>Increase in inventories</td><td class="n">-6</td></tr>
+        <tr><td>Decrease in receivables</td><td class="n">4</td></tr>
+        <tr><td>Decrease in payables</td><td class="n">-3</td></tr>
+        <tr class="tot"><td>Cash generated from operations</td><td class="n">99</td></tr>
+        <tr><td>Interest paid / Tax paid / Dividends</td><td class="n">-4 / -15 / -10</td></tr>
+        <tr class="tot"><td>Net cash from operating activities</td><td class="n">70</td></tr>
+      </table></div>
+    </div></details></div>
+
+  <div class="q" data-id="5-4"><div class="qhead"><span class="lvl h">Hard</span><span class="qn">5.4</span></div>
+    <p>Income statement: operating profit 56, interest expense 6, profit before tax 50, tax 12, profit for the year 38. Depreciation was 25 (inside operating expenses); no disposals. Dividends paid 12; interest paid equals the expense.</p>
+    <div class="tbl"><table>
+      <tr><th>SFP</th><th class="n">Start</th><th class="n">End</th></tr>
+      <tr><td>Non-current assets</td><td class="n">200</td><td class="n">230</td></tr>
+      <tr><td>Inventories</td><td class="n">40</td><td class="n">48</td></tr>
+      <tr><td>Trade receivables</td><td class="n">35</td><td class="n">40</td></tr>
+      <tr><td>Cash</td><td class="n">40</td><td class="n">12</td></tr>
+      <tr><td>Trade payables</td><td class="n">30</td><td class="n">37</td></tr>
+      <tr><td>Taxation owed</td><td class="n">7</td><td class="n">9</td></tr>
+      <tr><td>Long-term loan</td><td class="n">60</td><td class="n">40</td></tr>
+    </table></div>
+    <p>Prepare the full statement of cash flows and show it reconciles to the change in cash.</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>Workings: tax paid = 7 + 12 − 9 = 10. Asset purchases = 230 − 200 + 25 = 55. Loan repaid = 60 − 40 = 20.</p>
+      <div class="tbl"><table>
+        <tr><td>Profit before tax</td><td class="n">50</td></tr>
+        <tr><td>+ Depreciation + interest expense</td><td class="n">25 + 6</td></tr>
+        <tr><td>Increase in inventories</td><td class="n">-8</td></tr>
+        <tr><td>Increase in receivables</td><td class="n">-5</td></tr>
+        <tr><td>Increase in payables</td><td class="n">7</td></tr>
+        <tr class="tot"><td>Cash generated from operations</td><td class="n">75</td></tr>
+        <tr><td>Interest paid / tax paid / dividends paid</td><td class="n">-6 / -10 / -12</td></tr>
+        <tr class="tot"><td>Net cash from operating activities</td><td class="n">47</td></tr>
+        <tr><td>Investing: purchase of non-current assets</td><td class="n">-55</td></tr>
+        <tr><td>Financing: loan repayment</td><td class="n">-20</td></tr>
+        <tr class="tot"><td>Net decrease in cash</td><td class="n">-28</td></tr>
+      </table></div>
+      <p>Cash 40 − 28 = 12, which matches the closing SFP.</p>
+    </div></details></div>
+  <div class="q" data-id="b5-1"><div class="qhead"><span class="lvl e">Easy</span><span class="lvl b">Book</span><span class="qn">Ex 5.1 · p. 160</span></div>
+    <p>How does each affect cash in the end? (a) higher inventories; (b) a rights issue of shares; (c) a bonus issue; (d) writing down some inventories; (e) a major shareholder selling their shares; (f) depreciating a non-current asset.</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>(a) Decrease: cash is tied up in stock. (b) Increase: shareholders pay for new shares. (c) No effect: reserves are converted to share capital. (d) No effect: it is an accounting loss only. (e) No effect on the business: cash passes between shareholders. (f) No effect: depreciation is not a cash flow.</p>
+    </div></details></div>
+  <div class="q" data-id="b5-2"><div class="qhead"><span class="lvl m">Medium</span><span class="lvl b">Book</span><span class="qn">Ex 5.2 · p. 160</span></div>
+    <p>Juno plc (£m), year before last / last year: operating profit 156 / 187; depreciation 47 / 55; inventories 27 / 31; trade receivables 24 / 23; trade payables 15 / 17. Find cash generated from operations for last year.</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>187 + 55 − 4 (inventories up) + 1 (receivables down) + 2 (payables up) = <b>241</b>.</p><p>Here the start is operating profit, so no interest adjustment is needed.</p>
+    </div></details></div>
+  <div class="q" data-id="b5-3"><div class="qhead"><span class="lvl m">Medium</span><span class="lvl b">Book</span><span class="qn">Ex 5.4 · p. 162</span></div>
+    <p>Chen plc 2020 (£m): profit before tax 25, interest 4 (paid = expense), tax charge 6, depreciation 22 (10 + 12), dividends paid 18, no disposals. SFP 2019 → 2020: non-current assets 172 → 186; inventories 24 → 25; receivables 26 → 25; cash 19 → 0; overdraft 0 → 2; payables 37 → 34; tax owed 8 → 3; loan notes 40 → 40. Prepare the statement of cash flows for 2020.</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <div class="tbl"><table><tr><td>Profit before tax</td><td class="n">25</td></tr><tr><td>+ Depreciation + interest expense</td><td class="n">22 + 4</td></tr><tr><td>Inventories up / receivables down / payables down</td><td class="n">-1 / 1 / -3</td></tr><tr class="tot"><td>Cash generated from operations</td><td class="n">48</td></tr><tr><td>Interest paid</td><td class="n">-4</td></tr><tr><td>Tax paid (8 + 6 − 3)</td><td class="n">-11</td></tr><tr><td>Dividends paid</td><td class="n">-18</td></tr><tr class="tot"><td>Net cash from operating activities</td><td class="n">15</td></tr><tr><td>Investing: purchases (186 − 172 + 22)</td><td class="n">-36</td></tr><tr><td>Financing</td><td class="n">0</td></tr><tr class="tot"><td>Net decrease in cash</td><td class="n">-21</td></tr></table></div><p>Cash 19 − 21 = −2, which is the closing overdraft.</p>
+    </div></details></div>
+  <div class="q" data-id="b5-4"><div class="qhead"><span class="lvl h">Hard</span><span class="lvl b">Book</span><span class="qn">Ex 5.3 · p. 161</span></div>
+    <p>Torrent plc 2020 (data on p. 161). Profit before tax 170, interest 26, tax 36. Plant additions 67, no disposals, no share issue for cash, dividend 60. Prepare the statement of cash flows.</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>Workings: depreciation = 325 + 67 − 314 = 78 (land and buildings unchanged). Tax paid = 23 + 36 − 18 = 41. Share capital rose 100, funded by share premium 40 and revaluation reserve 60: a <b>bonus issue</b>, no cash.</p><div class="tbl"><table><tr><td>Profit before tax</td><td class="n">170</td></tr><tr><td>+ Depreciation + interest expense</td><td class="n">78 + 26</td></tr><tr><td>Inventories down / receivables up / payables down</td><td class="n">6 / -6 / -13</td></tr><tr class="tot"><td>Cash generated from operations</td><td class="n">261</td></tr><tr><td>Interest / tax / dividends paid</td><td class="n">-26 / -41 / -60</td></tr><tr class="tot"><td>Net cash from operating activities</td><td class="n">134</td></tr><tr><td>Investing: plant and machinery</td><td class="n">-67</td></tr><tr><td>Financing: loan notes repaid (250 − 150)</td><td class="n">-100</td></tr><tr class="tot"><td>Net decrease in cash</td><td class="n">-33</td></tr></table></div><p>Overdraft grows from 56 to 89, a decrease of 33. It reconciles.</p>
+    </div></details></div>
+  <div class="q" data-id="b5-5"><div class="qhead"><span class="lvl h">Hard</span><span class="lvl b">Book</span><span class="qn">Ex 5.5 · pp. 163–164</span></div>
+    <p>Blackstone plc, year to 31 March 2021 (data on pp. 163–164). Hint from the book: a loss on disposal is extra depreciation. Prepare the statement of cash flows.</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>Workings: disposals had cost 581 and depreciation 489 → carrying amount 92; proceeds 54 → loss 38. Tax paid = 105 + 390 − 195 = 300.</p><div class="tbl"><table><tr><td>Profit before tax</td><td class="n">1,853</td></tr><tr><td>+ Depreciation 1,251 + loss on disposal 38 + interest 456</td><td class="n">1,745</td></tr><tr><td>Inventories up</td><td class="n">-1,201</td></tr><tr><td>Receivables up</td><td class="n">-532</td></tr><tr><td>Payables up</td><td class="n">576</td></tr><tr class="tot"><td>Cash generated from operations</td><td class="n">2,441</td></tr><tr><td>Interest / tax / dividends paid</td><td class="n">-456 / -300 / -400</td></tr><tr class="tot"><td>Net cash from operating activities</td><td class="n">1,285</td></tr><tr><td>Investing: PPE -4,578, goodwill -700, disposal proceeds 54</td><td class="n">-5,224</td></tr><tr><td>Financing: bank loan raised (3,800 − 1,800)</td><td class="n">2,000</td></tr><tr class="tot"><td>Net decrease in cash</td><td class="n">-1,939</td></tr></table></div><p>Cash 123 − 1,939 = −1,816, the closing overdraft. Large investment and growing working capital are swallowing cash despite much higher profit.</p>
+    </div></details></div>
+  </div>
+</section>
+
+<!-- CH7 -->
+<section class="subject" id="p7">
+  <span class="chap">Chapter 7</span><h3>Costs, break-even and marginal analysis</h3><span class="progress" data-prog="p7"></span>
+  <div class="qs">
+  <div class="q" data-id="7-1"><div class="qhead"><span class="lvl e">Easy</span><span class="qn">7.1</span></div>
+    <p>Fixed, variable or semi-variable? Factory rent; raw materials; sales commission per unit; insurance; straight-line depreciation; electricity with a standing charge.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>Fixed: rent, insurance, straight-line depreciation. Variable: materials, commission per unit. Semi-variable: electricity with a standing charge.</p>
+    </div></details></div>
+
+  <div class="q" data-id="7-2"><div class="qhead"><span class="lvl e">Easy</span><span class="qn">7.2</span></div>
+    <p>Price 30, variable cost 18 per unit, fixed costs 6,000 a month. Find the break-even point in units and in sales value.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>30b = 6,000 + 18b → 12b = 6,000 → <b>500 units</b>. Sales value 500 × 30 = <b>15,000</b>.</p>
+    </div></details></div>
+
+  <div class="q" data-id="7-3"><div class="qhead"><span class="lvl m">Medium</span><span class="qn">7.3</span></div>
+    <p>Same business, planned sales 800 units. Find the margin of safety (units and %), the contribution margin ratio, and planned profit.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>Margin of safety = 800 − 500 = <b>300 units</b> = 300 ÷ 800 = <b>37.5%</b> (sales value 9,000).</p>
+      <p>Contribution margin ratio = 12 ÷ 30 = <b>40%</b>. Profit = 800 × 12 − 6,000 = <b>3,600</b>.</p>
+    </div></details></div>
+
+  <div class="q" data-id="7-4"><div class="qhead"><span class="lvl m">Medium</span><span class="qn">7.4</span></div>
+    <p>Two months, same prices. Month 1: 400 units, revenue 12,000, operating profit 2,000. Month 2: 600 units, revenue 18,000, operating profit 4,400. Find variable cost per unit, fixed costs and the BEP.</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>Price = 12,000 ÷ 400 = 30. Total costs: 12,000 − 2,000 = 10,000 and 18,000 − 4,400 = 13,600.</p>
+      <p>VC = (13,600 − 10,000) ÷ (600 − 400) = <b>18</b>. FC = 10,000 − 400 × 18 = <b>2,800</b>.</p>
+      <p>BEP = 2,800 ÷ (30 − 18) = 233.33 → <b>234 units</b> to cover all costs.</p>
+    </div></details></div>
+
+  <div class="q" data-id="7-5"><div class="qhead"><span class="lvl m">Medium</span><span class="qn">7.5</span></div>
+    <p>Normal price 40, variable cost 26, fixed costs 10,000 a month (charged at 5 per unit, so "full cost" 31). There is spare capacity. A customer offers to buy 500 extra units at 29. Accept? By how much does profit change, and what else should be considered?</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>Fixed costs don't change, so compare price with variable cost: 29 − 26 = 3 per unit. Profit rises by 500 × 3 = <b>1,500</b> → accept on the numbers.</p>
+      <p>Also consider: regular customers may want the same lower price; a better offer might come for the spare capacity; whether capacity should instead be cut; it may open a new market.</p>
+    </div></details></div>
+
+  <div class="q" data-id="7-6"><div class="qhead"><span class="lvl h">Hard</span><span class="qn">7.6</span></div>
+    <p>Price 25. Option A: fixed costs 2,000, variable 15 per unit. Option B (rent a machine): fixed costs 8,000, variable 9 per unit. (a) BEP for each. (b) At what volume do they give the same profit? (c) Profit for each at 600 and 1,500 units. (d) Which has higher operating gearing and what does that mean?</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>(a) A: 2,000 ÷ 10 = <b>200</b>. B: 8,000 ÷ 16 = <b>500</b>.</p>
+      <p>(b) 10x − 2,000 = 16x − 8,000 → <b>x = 1,000 units</b>.</p>
+      <p>(c) 600: A 4,000, B 1,600. 1,500: A 13,000, B 16,000.</p>
+      <p>(d) B. More of its costs are fixed, so profit is more sensitive to volume: worse below 1,000 units, better above. Higher risk, higher potential reward.</p>
+    </div></details></div>
+
+  <div class="q" data-id="7-7"><div class="qhead"><span class="lvl h">Hard</span><span class="qn">7.7</span></div>
+    <p>Labour hours are limited to 900 a month.</p>
+    <div class="tbl"><table>
+      <tr><th></th><th class="n">X</th><th class="n">Y</th><th class="n">Z</th></tr>
+      <tr><td>Price</td><td class="n">50</td><td class="n">60</td><td class="n">45</td></tr>
+      <tr><td>Variable cost</td><td class="n">30</td><td class="n">36</td><td class="n">25</td></tr>
+      <tr><td>Labour hours per unit</td><td class="n">4</td><td class="n">3</td><td class="n">5</td></tr>
+      <tr><td>Monthly demand</td><td class="n">100</td><td class="n">200</td><td class="n">80</td></tr>
+    </table></div>
+    <p>Find the best production plan and the total contribution.</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>Hours needed for full demand: 400 + 600 + 400 = 1,400 &gt; 900, so labour is scarce.</p>
+      <p>Contribution per unit: X 20, Y 24, Z 20. Per labour hour: X 5, <b>Y 8</b>, Z 4. Rank: Y, X, Z.</p>
+      <p>Y: 200 units × 3 h = 600 h. 300 h left → X: 300 ÷ 4 = 75 units. Z: 0.</p>
+      <p>Contribution = 200 × 24 + 75 × 20 = <b>6,300</b>.</p>
+    </div></details></div>
+
+  <div class="q" data-id="7-8"><div class="qhead"><span class="lvl h">Hard</span><span class="qn">7.8</span></div>
+    <p>A shop has three departments. Revenue: A 300, B 200, C 100. Variable costs: A 180, B 120, C 70. Fixed costs 150 are shared equally (50 each) and stay if a department closes. C shows a loss. Should C close?</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>Profit after allocation: A 70, B 30, C −20. Total 80.</p>
+      <p>Contribution: A 120, B 80, <b>C 30</b>. If C closes, its 50 of fixed costs stay: profit = 120 + 80 − 150 = 50.</p>
+      <p class="final">Keep C. Closing it cuts profit from 80 to 50, because C's contribution of 30 helps cover fixed costs.</p>
+    </div></details></div>
+
+  <div class="q" data-id="7-9"><div class="qhead"><span class="lvl h">Hard</span><span class="qn">7.9</span></div>
+    <p>Material M: 100 kg in stock, bought at 10/kg, no more can be bought and it cannot be resold. Product P1: price 100, other variable cost 40, uses 2 kg, demand 40. Product P2: price 85, other variable cost 50, uses 1 kg, demand 60. (a) Optimal plan. (b) Opportunity cost of 1 kg of M. (c) Profit using historic cost of M.</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>M needed: 40 × 2 + 60 × 1 = 140 kg &gt; 100, so M is scarce. The 10/kg already paid is sunk and irrelevant for the ranking.</p>
+      <p>Contribution before M: P1 60 → 30 per kg; P2 35 → <b>35 per kg</b>. Make P2 first: 60 units (60 kg). 40 kg left → P1: 20 units.</p>
+      <p>(b) One more kg would go to P1, earning 30. Opportunity cost = <b>30 per kg</b>.</p>
+      <p>(c) Contribution = 60 × 35 + 20 × 60 = 3,300; less M at historic cost 1,000 → <b>2,300</b>. (Valued at opportunity cost, 3,300 − 100 × 30 = 300.)</p>
+    </div></details></div>
+  <div class="q" data-id="b7-1"><div class="qhead"><span class="lvl e">Easy</span><span class="lvl b">Book</span><span class="qn">CRQ 7.4 · p. 242</span></div>
+    <p>Why do modern businesses tend to have higher operating gearing than 50 years ago?</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>They use far more automation and technology (machines, IT), which are fixed costs, in place of labour that used to be paid per unit. More of total cost is fixed, so operating gearing is higher and profit is more sensitive to volume.</p>
+    </div></details></div>
+  <div class="q" data-id="b7-2"><div class="qhead"><span class="lvl m">Medium</span><span class="lvl b">Book</span><span class="qn">Ex 7.1 · p. 242</span></div>
+    <p>Lombard Ltd: contract for 20,000 items at £80, using spare capacity. Per item: 4 hours of skilled labour (£15/h, idle staff kept on full pay anyway), 4 units of component X, 3 units of component Y. Equipment hire £200,000. X is used regularly (historic £4, replacement £5, NRV £3); 50,000 in stock. Y is surplus, 100,000 held (historic £10, replacement £11, NRV £8). Other relevant costs £8 per item. Should Lombard accept?</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <div class="tbl"><table><tr><td>Labour (paid anyway, idle)</td><td class="n">0</td></tr><tr><td>Component X: 4 × £5 replacement</td><td class="n">20</td></tr><tr><td>Component Y: 3 × £8 NRV</td><td class="n">24</td></tr><tr><td>Other relevant costs</td><td class="n">8</td></tr><tr class="tot"><td>Relevant cost per item</td><td class="n">52</td></tr></table></div><p>Contribution = (80 − 52) × 20,000 = 560,000, less equipment 200,000 = <b>+£360,000</b>. Accept. Historic costs are irrelevant; X is valued at replacement cost because it must be replaced; Y at NRV because selling it is the alternative.</p>
+    </div></details></div>
+  <div class="q" data-id="b7-3"><div class="qhead"><span class="lvl h">Hard</span><span class="lvl b">Book</span><span class="qn">Ex 7.2 · p. 243</span></div>
+    <p>Budget (£000): Alpha / Beta / Gamma — materials 6/4/5; labour 9/6/12; expenses 3/2/2; allocated fixed costs 6/15/12; sales 39/29/33. Only £20,000 of labour is available (all paid the same rate). At least 50% of each service's budgeted sales must be met. Find the plan with the greatest profit.</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>Contribution: Alpha 39 − 18 = 21; Beta 29 − 12 = 17; Gamma 33 − 19 = 14. Per £1 of labour: Alpha 2.33, <b>Beta 2.83</b>, Gamma 1.17.</p><p>Minimum 50% of each uses labour 4.5 + 3 + 6 = 13.5. Remaining 6.5: Beta's other half (3), then 3.5 more to Alpha. Gamma stays at 50%.</p><div class="tbl"><table><tr><td>Alpha (8/9 of budget)</td><td class="n">18.67</td></tr><tr><td>Beta (100%)</td><td class="n">17.00</td></tr><tr><td>Gamma (50%)</td><td class="n">7.00</td></tr><tr><td>Fixed costs</td><td class="n">-33.00</td></tr><tr class="tot"><td>Profit (£000)</td><td class="n">9.67</td></tr></table></div><p>Profit about <b>£9,667</b>, against £19,000 in the budget. Ways to ease the shortage: train staff, overtime, recruit, subcontract, or raise prices on Gamma.</p>
+    </div></details></div>
+  <div class="q" data-id="b7-4"><div class="qhead"><span class="lvl h">Hard</span><span class="lvl b">Book</span><span class="qn">Ex 7.3 · p. 243</span></div>
+    <p>A hotel: quarterly revenue / profit (£000) 400 / −280; 1,200 / 360; 1,600 / 680; 800 / 40; year 4,000 / 800. 50,000 guest nights at one rate. Next year variable cost per guest rises 10% and the profit target is £1m. (a) Total variable and fixed cost, and revenue and cost per guest. (b) (i) Price per guest needed with no more guests. (ii) Guests needed at today's price.</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>(a) Q1 → Q3: revenue +1,200, profit +960, so contribution is 80% of revenue and variable cost 20%. Variable cost = <b>800</b>, fixed cost = 4,000 − 800 − 800 = <b>2,400</b>. Per guest: revenue 80, variable 16, fixed 48, total 64.</p><p>(b)(i) Variable 17.60. Price = 17.60 + (2,400,000 + 1,000,000) ÷ 50,000 = <b>£85.60</b>.</p><p>(ii) Contribution 80 − 17.60 = 62.40. Guests = 3,400,000 ÷ 62.40 = 54,487.2 → <b>54,488</b>.</p><p>(c) PV/break-even analysis assumes linear costs and revenues, fixed costs that stay fixed, one product mix and accurate forecasts. Fine over a narrow range.</p>
+    </div></details></div>
+  <div class="q" data-id="b7-5"><div class="qhead"><span class="lvl h">Hard</span><span class="lvl b">Book</span><span class="qn">Ex 7.4 · p. 244</span></div>
+    <p>Products A / B / C: price 25 / 30 / 18; demand 2,500 / 3,400 / 5,100; material 12 / 13 / 10; variable production 7 / 4 / 3; cutting hours 1 / 1 / 0.5; assembling hours 0.5 / 1 / 0.5. Fixed costs 42,000. Capacity: cutting 5,000 h, assembling 8,000 h. (a) Best plan and profit. (b) What is it worth paying a subcontractor?</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>Hours for full demand: cutting 2,500 + 3,400 + 2,550 = 8,450 (&gt; 5,000, <b>limiting</b>); assembling 7,200 (&lt; 8,000, not limiting).</p><p>Contribution: A 6, B 13, C 5. Per cutting hour: A 6, <b>B 13</b>, C 10. Rank B, C, A.</p><p>B 3,400 units (3,400 h); C 1,600 h ÷ 0.5 = 3,200 units; A none. Contribution 44,200 + 16,000 = 60,200 − 42,000 = <b>profit 18,200</b>.</p><p>(b) For the units not made internally (A 2,500, C 1,900), any subcontract price below the extra contribution it allows is worth paying. If the subcontractor does the whole job, that is up to the variable cost you would otherwise bear plus the lost contribution, i.e. up to <b>£25 for A</b> and <b>£18 for C</b> (less any costs you still incur yourself).</p>
+    </div></details></div>
+  <div class="q" data-id="b7-6"><div class="qhead"><span class="lvl h">Hard</span><span class="lvl b">Book</span><span class="qn">Ex 7.5 · p. 244</span></div>
+    <p>Darmor Ltd, cost per unit X / Y / Z: skilled labour 6 / 9 / 3; unskilled 2 / 4 / 10; materials 12 / 25 / 14; other variable 3 / 7 / 7; fixed 5 / 10 / 10. Skilled labour (£18/h) is scarce. X sells at a regulated £30. (a) Prices for Y and Z that make all three equally profitable. (b) Maximum overtime premium worth paying skilled staff.</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>Skilled hours per unit: X 1/3, Y 1/2, Z 1/6. X: variable cost 23, contribution 7, so 21 per skilled hour.</p><p>(a) Y: variable 45 + 21 × 0.5 = <b>£55.50</b>. Z: variable 34 + 21 ÷ 6 = <b>£37.50</b>.</p><p>(b) Each extra skilled hour earns £21 of contribution, so a premium of up to <b>£21 an hour</b> above the basic £18 is worth paying. Fixed costs are ignored: they don't change.</p>
+    </div></details></div>
+  </div>
+</section>
+
+<!-- CH8 -->
+<section class="subject" id="p8">
+  <span class="chap">Chapter 8</span><h3>Full costing</h3><span class="progress" data-prog="p8"></span>
+  <div class="qs">
+  <div class="q" data-id="8-1"><div class="qhead"><span class="lvl e">Easy</span><span class="qn">8.1</span></div>
+    <p>Classify as direct/indirect and variable/fixed for a furniture maker: (a) wood for a table; (b) factory rent; (c) power for the machines; (d) a salaried craftsman who works only on one customer's job this month.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>(a) Direct, variable. (b) Indirect, fixed. (c) Indirect, variable. (d) Direct, fixed.</p>
+    </div></details></div>
+
+  <div class="q" data-id="8-2"><div class="qhead"><span class="lvl e">Easy</span><span class="qn">8.2</span></div>
+    <p>A single-product juice maker has total manufacturing cost 54,000 for 12,000 litres. What is the full cost per litre and what is this method called?</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>54,000 ÷ 12,000 = <b>4.50</b> per litre. Process costing.</p>
+    </div></details></div>
+
+  <div class="q" data-id="8-3"><div class="qhead"><span class="lvl m">Medium</span><span class="qn">8.3</span></div>
+    <p>Overheads are 90,000 and there are 15,000 direct labour hours a year. A job needs materials 400 and 10 labour hours at 22 per hour. Find the overhead rate, the job's full cost, and the price with a 25% mark-up on full cost.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>Rate = 90,000 ÷ 15,000 = <b>6 per hour</b>.</p>
+      <p>Full cost = 400 + 220 + 10 × 6 = <b>680</b>. Price = 680 × 1.25 = <b>850</b>.</p>
+    </div></details></div>
+
+  <div class="q" data-id="8-4"><div class="qhead"><span class="lvl m">Medium</span><span class="qn">8.4</span></div>
+    <p>Overheads are split: labour-related 30,000 over 6,000 direct labour hours; machine-related 24,000 over 3,000 machine hours. A job uses 20 labour hours and 15 machine hours. How much overhead does it absorb? Why can't you use labour hours for one job and machine hours for another?</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>Rates: 5 per labour hour, 8 per machine hour. Job = 20 × 5 + 15 × 8 = <b>220</b>.</p>
+      <p>If different jobs used different bases, the total charged to jobs would not add up to total overheads. Splitting overheads into segments, each with one basis for all jobs, is fine.</p>
+    </div></details></div>
+
+  <div class="q" data-id="8-5"><div class="qhead"><span class="lvl h">Hard</span><span class="qn">8.5</span></div>
+    <p>ABC cost pools: set-ups 40,000 (200 set-ups); inspections 18,000 (600 inspections); machining 60,000 (12,000 machine hours).</p>
+    <div class="tbl"><table>
+      <tr><th></th><th class="n">A</th><th class="n">B</th></tr>
+      <tr><td>Units</td><td class="n">2,000</td><td class="n">500</td></tr>
+      <tr><td>Set-ups</td><td class="n">50</td><td class="n">150</td></tr>
+      <tr><td>Inspections</td><td class="n">400</td><td class="n">200</td></tr>
+      <tr><td>Machine hours</td><td class="n">4,000</td><td class="n">8,000</td></tr>
+      <tr><td>Direct cost per unit</td><td class="n">20</td><td class="n">30</td></tr>
+      <tr><td>Direct labour hours per unit</td><td class="n">1</td><td class="n">1</td></tr>
+    </table></div>
+    <p>(a) Cost driver rates. (b) Overhead and full cost per unit under ABC. (c) Full cost per unit if all overheads were spread on direct labour hours instead. (d) What does the comparison show? Round to two decimals.</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>(a) Set-up 200; inspection 30; machine hour 5.</p>
+      <p>(b) A: 50 × 200 + 400 × 30 + 4,000 × 5 = 42,000 → 21.00 per unit → full cost <b>41.00</b>. B: 150 × 200 + 200 × 30 + 8,000 × 5 = 76,000 → 152.00 per unit → full cost <b>182.00</b>. (42,000 + 76,000 = 118,000 total, all charged.)</p>
+      <p>(c) 118,000 ÷ 2,500 labour hours = 47.20 per hour. A: 20 + 47.20 = <b>67.20</b>. B: 30 + 47.20 = <b>77.20</b>.</p>
+      <p>(d) Traditional costing overcosts the high-volume simple product A and badly undercosts the low-volume complex product B, which drives most set-ups and machine time. Pricing B on 77.20 would lose money.</p>
+    </div></details></div>
+
+  <div class="q" data-id="8-6"><div class="qhead"><span class="lvl h">Hard</span><span class="qn">8.6</span></div>
+    <p>A monopolist has full-cost function C(x) = 80x + 1,500 and demand x = 180 − p. (a) Find the profit-maximising (Cournot) quantity, price and profit. (b) Starting from that quantity, the firm switches to cost-plus pricing with a 25% mark-up on full cost per unit, and next period's quantity follows from demand. Show the price and quantity for three periods (two decimals). What happens?</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>(a) Profit = (180 − x)x − 80x − 1,500. Marginal profit = 100 − 2x = 0 → <b>x = 50</b>, <b>p = 130</b>, profit = 6,500 − 4,000 − 1,500 = <b>1,000</b>.</p>
+      <p>(b) Period 1: unit cost 80 + 1,500/50 = 110 → p = 137.50 → x = 42.50.</p>
+      <p>Period 2: unit cost 80 + 1,500/42.5 = 115.29 → p = 144.12 → x = 35.88.</p>
+      <p>Period 3: unit cost 80 + 1,500/35.88 = 121.80 → p = 152.25 → x = 27.75.</p>
+      <p>Each fall in volume spreads fixed costs over fewer units, which raises unit cost and price, which cuts volume again. Profit moves further from the maximum of 1,000. This is why full cost alone is a poor basis for price.</p>
+    </div></details></div>
+  <div class="q" data-id="b8-1"><div class="qhead"><span class="lvl e">Easy</span><span class="lvl b">Book</span><span class="qn">CRQ 8.1 · p. 277</span></div>
+    <p>Process, job or batch costing? Pharmaceutical maker; sugar refiner; picture framer; private hospital; coal mine; architect; cement maker; antique restorer.</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>Process: sugar refiner, coal mine, cement (continuous identical output). Batch: pharmaceuticals (made in batches of identical doses). Job: picture framer, private hospital (each patient), architect, antique restorer.</p>
+    </div></details></div>
+  <div class="q" data-id="b8-2"><div class="qhead"><span class="lvl m">Medium</span><span class="lvl b">Book</span><span class="qn">Ex 8.2 · p. 278</span></div>
+    <p>Pieman Products: direct materials 50,000; direct labour 160,000 for 16,000 hours; indirect labour 25,000; depreciation 8,000; rent 10,000; heating, lighting and power 5,000; indirect materials 2,000; other overheads 1,000; machine time 3,000 h. A job needs materials 1,150 and 250 direct labour hours (50 on machines). Find a logical full cost (two decimals).</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>Overheads = 51,000. The work is labour-intensive, so use direct labour hours: 51,000 ÷ 16,000 = 3.1875 per hour. Labour rate = 10 per hour.</p><div class="tbl"><table><tr><td>Direct materials</td><td class="n">1,150.00</td></tr><tr><td>Direct labour 250 × 10</td><td class="n">2,500.00</td></tr><tr><td>Overheads 250 × 3.1875</td><td class="n">796.88</td></tr><tr class="tot"><td>Full cost</td><td class="n">4,446.88</td></tr></table></div>
+    </div></details></div>
+  <div class="q" data-id="b8-3"><div class="qhead"><span class="lvl m">Medium</span><span class="lvl b">Book</span><span class="qn">Ex 8.3 · pp. 278–279</span></div>
+    <p>Athena Ltd: heating and lighting 25,000 (split equally); machine power 10,000 (Machining); direct labour 200,000 (Fitting 150,000, Machining 50,000; £10/h); indirect labour 50,000 (by direct labour cost); depreciation 30,000 (Machining); 20,000 machine hours (Machining). Machining absorbs on machine hours, Fitting on direct labour hours. A job needs materials 1,200, 50 machine hours, 10 h Machining labour, 20 h Fitting labour; price = full cost + 20%. (two decimals)</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <div class="tbl"><table><tr><th></th><th class="n">Machining</th><th class="n">Fitting</th></tr><tr><td>Heating and lighting</td><td class="n">12,500</td><td class="n">12,500</td></tr><tr><td>Machine power</td><td class="n">10,000</td><td class="n">–</td></tr><tr><td>Indirect labour</td><td class="n">12,500</td><td class="n">37,500</td></tr><tr><td>Depreciation</td><td class="n">30,000</td><td class="n">–</td></tr><tr class="tot"><td>Total overheads</td><td class="n">65,000</td><td class="n">50,000</td></tr></table></div><p>Rates: Machining 65,000 ÷ 20,000 = <b>3.25 per machine hour</b>. Fitting 50,000 ÷ 15,000 labour hours = <b>3.33 per labour hour</b>.</p><p>Job: 1,200 + 100 + 200 + 50 × 3.25 + 20 × 3.333 = <b>1,729.17</b>. Price × 1.2 = <b>2,075.00</b>.</p>
+    </div></details></div>
+  <div class="q" data-id="b8-4"><div class="qhead"><span class="lvl h">Hard</span><span class="lvl b">Book</span><span class="qn">Ex 8.4 · p. 279</span></div>
+    <p>Moleskin Ltd (data on p. 279; you also have it as an Excel file in your repo). Price per metre for JT101 and GR27 with (a) traditional absorption on direct labour hours, (b) ABC with "other overheads" on labour hours; 35% mark-up. (two decimals)</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>(a) 280,000 ÷ 4,000 = 70 per labour hour → 35 per metre. JT101: 16 + 8 + 35 = 59 → <b>79.65</b>. GR27: 15 + 8 + 35 = 58 → <b>78.30</b>.</p><p>(b) Driver rates: Alpha 200/h, Omega 35/h, set-up 165, handling 120, other 12.675 per labour hour (6.34 per metre).</p><div class="tbl"><table><tr><th>Per metre</th><th class="n">JT101</th><th class="n">GR27</th></tr><tr><td>Materials + labour</td><td class="n">24.00</td><td class="n">23.00</td></tr><tr><td>Process</td><td class="n">20.00</td><td class="n">17.50</td></tr><tr><td>Set-ups</td><td class="n">0.17</td><td class="n">6.60</td></tr><tr><td>Handling</td><td class="n">0.12</td><td class="n">12.00</td></tr><tr><td>Other</td><td class="n">6.34</td><td class="n">6.34</td></tr><tr class="tot"><td>Full cost</td><td class="n">50.62</td><td class="n">65.44</td></tr><tr class="tot"><td>Price (+35%)</td><td class="n">68.34</td><td class="n">88.34</td></tr></table></div><p>(c) Traditional costing overprices the simple JT101 and underprices the complex, small-batch GR27.</p>
+    </div></details></div>
+  <div class="q" data-id="b8-5"><div class="qhead"><span class="lvl h">Hard</span><span class="lvl b">Book</span><span class="qn">Ex 8.5 · p. 280</span></div>
+    <p>Fridges Lo / Mid / Hi: material 25 / 62.5 / 105; labour hours 0.5 / 1 / 1 at £8; volume 20,000 / 1,000 / 10,000. Overheads 4,410,000; price = cost + 20%. ABC: machining 2,780,000 (machine hours 40/15/45%), logistics 590,000 (orders 47/6/47%), establishment 1,040,000 (space 42/18/40%). Full cost and price under each method. (two decimals)</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>Traditional: 4,410,000 ÷ 21,000 labour hours = 210 per hour.</p><div class="tbl"><table><tr><th></th><th class="n">Lo</th><th class="n">Mid</th><th class="n">Hi</th></tr><tr><td>Traditional full cost</td><td class="n">134.00</td><td class="n">280.50</td><td class="n">323.00</td></tr><tr><td>Traditional price</td><td class="n">160.80</td><td class="n">336.60</td><td class="n">387.60</td></tr><tr><td>ABC overhead per unit</td><td class="n">91.31</td><td class="n">639.60</td><td class="n">194.43</td></tr><tr><td>ABC full cost</td><td class="n">120.31</td><td class="n">710.10</td><td class="n">307.43</td></tr><tr><td>ABC price</td><td class="n">144.37</td><td class="n">852.12</td><td class="n">368.92</td></tr></table></div><p>(b) Lo has been overcosted, so it can be priced lower to compete. Mid is massively undercosted and probably loss-making at its current price. (c) Options: reprice Mid or drop it, push Lo harder, cut the activities that drive Mid's costs.</p>
+    </div></details></div>
+  </div>
+</section>
+
+<!-- CH10 -->
+<section class="subject" id="p10">
+  <span class="chap">Chapter 10</span><h3>Investment appraisal</h3><span class="progress" data-prog="p10"></span>
+  <div class="qs">
+  <div class="q" data-id="10-1"><div class="qhead"><span class="lvl e">Easy</span><span class="qn">10.1</span></div>
+    <p>Give the discount factor for year 3 at 10% (three decimals). What does it mean?</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>1 ÷ 1.1³ = <b>0.751</b>. One unit of cash received in 3 years is worth 0.751 today.</p>
+    </div></details></div>
+
+  <div class="q" data-id="10-2"><div class="qhead"><span class="lvl e">Easy</span><span class="qn">10.2</span></div>
+    <p>A project costs 120 now and returns 30, 40, 40, 60 in years 1–4, evenly through each year. Find the payback period (two decimals).</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>Cumulative: −90, −50, −10, +50. Payback in year 4: 3 + 10/60 = <b>3.17 years</b>.</p>
+    </div></details></div>
+
+  <div class="q" data-id="10-3"><div class="qhead"><span class="lvl m">Medium</span><span class="qn">10.3</span></div>
+    <p>A machine costs 80,000 with residual value 10,000 after 5 years (straight-line). Operating profits before depreciation: 25,000; 30,000; 30,000; 25,000; 20,000. Find the ARR (two decimals).</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>Average profit before depreciation = 130,000 ÷ 5 = 26,000. Depreciation = (80,000 − 10,000) ÷ 5 = 14,000. Average profit = 12,000.</p>
+      <p>Average investment = (80,000 + 10,000) ÷ 2 = 45,000. ARR = 12,000 ÷ 45,000 = <b>26.67%</b>.</p>
+    </div></details></div>
+
+  <div class="q" data-id="10-4"><div class="qhead"><span class="lvl m">Medium</span><span class="qn">10.4</span></div>
+    <p>Investment 100,000 now; cash flows 30,000, 40,000, 50,000, 30,000 in years 1–4; cost of capital 12%. (a) NPV (whole number, exact discounting). (b) NPV at 18% is about 56 and at 20% about −3,819. What does that tell you about the IRR? (c) Accept?</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>(a) PVs: 26,786; 31,888; 35,589; 19,066 → sum 113,328. NPV = <b>13,328</b>.</p>
+      <p>(With factors rounded to three decimals, 0.893 / 0.797 / 0.712 / 0.636, you get 13,350, which is inside the 2% tolerance.)</p>
+      <p>(b) NPV turns from positive to negative between 18% and 20%, very close to 18%, so IRR ≈ <b>18.0%</b>.</p>
+      <p>(c) Accept: NPV &gt; 0, and IRR is above the 12% hurdle.</p>
+    </div></details></div>
+
+  <div class="q" data-id="10-5"><div class="qhead"><span class="lvl m">Medium</span><span class="qn">10.5</span></div>
+    <p>Name one weakness each of ARR, payback and IRR, and say why NPV is preferred.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>ARR ignores the timing of profits and uses accounting profit. Payback ignores cash flows after payback and is not linked to wealth. IRR ignores scale, so a small high-IRR project can be ranked above a larger project that adds more wealth.</p>
+      <p>NPV uses all relevant cash flows, accounts for timing via the cost of capital, and directly measures the increase in owners' wealth.</p>
+    </div></details></div>
+
+  <div class="q" data-id="10-6"><div class="qhead"><span class="lvl h">Hard</span><span class="qn">10.6</span></div>
+    <p>Cost of capital 10%. Project A invests 10m with IRR 15%. Project B invests 2m with IRR 25%. Using the slide's simple approximation (investment × (IRR − cost of capital)), which adds more wealth, and which would IRR choose?</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>A: 10m × 5% = <b>0.5m</b>. B: 2m × 15% = <b>0.3m</b>.</p>
+      <p>IRR ranks B first, but A adds more wealth. This is the scale problem with IRR.</p>
+    </div></details></div>
+
+  <div class="q" data-id="10-7"><div class="qhead"><span class="lvl h">Hard</span><span class="qn">10.7</span></div>
+    <p>A machine costs 60,000, lasts 3 years, no residual value, straight-line. Cash revenue 50,000 and cash operating costs 20,000 each year. Cost of capital 10%. No tax. (a) NPV. (b) Net income each year. (c) Residual income each year, using the machine's carrying value at the start of the year as operating assets. (d) Show PV of RI = NPV. (two decimals)</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>(a) Cash flow 30,000 a year. PVs 27,272.73 + 24,793.39 + 22,539.44 = 74,605.56. NPV = <b>14,605.56</b>.</p>
+      <p>(b) Depreciation 20,000 → net income <b>10,000</b> each year. (Total net income 30,000 = total cash flow 90,000 − 60,000: clean surplus.)</p>
+      <p>(c) Operating assets at start of years 1–3: 60,000; 40,000; 20,000. RI = 10,000 − 10% × OA: <b>4,000; 6,000; 8,000</b>.</p>
+      <p>(d) PV: 3,636.36 + 4,958.68 + 6,010.52 = <b>14,605.56</b> = NPV (Lücke–Preinreich).</p>
+    </div></details></div>
+
+  <div class="q" data-id="10-8"><div class="qhead"><span class="lvl h">Hard</span><span class="qn">10.8</span></div>
+    <p>When appraising a project, how do you treat: (a) 5,000 already spent on a feasibility study; (b) interest on the loan that funds the project; (c) a warehouse the firm owns that could otherwise be rented out for 8,000 a year; (d) extra inventory of 10,000 needed at the start and released at the end?</p>
+    <details><summary>Answer</summary><div class="ans">
+      <p>(a) Ignore: sunk cost. (b) Ignore: the discount rate already covers financing cost. (c) Include −8,000 a year: opportunity cost. (d) Include −10,000 at the start and +10,000 at the end: working capital.</p>
+    </div></details></div>
+  <div class="q" data-id="b10-1"><div class="qhead"><span class="lvl e">Easy</span><span class="lvl b">Book</span><span class="qn">CRQ 10.4 · p. 346</span></div>
+    <p>Why is there a cash inflow at the end of a project as working capital is "released"? Where does the cash come from?</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>At the start, cash is tied up in extra inventories and receivables (less payables). When the project ends, the last inventories are sold and customers pay, and they are not replaced, so that cash comes back. It is the same cash that went in at the start.</p>
+    </div></details></div>
+  <div class="q" data-id="b10-2"><div class="qhead"><span class="lvl m">Medium</span><span class="lvl b">Book</span><span class="qn">Ex 10.1 · pp. 346–347</span></div>
+    <p>Mylo Ltd, mutually exclusive projects (£000). Project 1: cost 100; operating profit (after straight-line depreciation) 29, −1, 2; residual value 7. Project 2: cost 60; profit 18, −2, 4; residual 6. Cost of capital 10%. Find NPV, approximate IRR and payback for each, and choose.</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>Add back depreciation to get cash: P1 (100 − 7) ÷ 3 = 31; P2 (60 − 6) ÷ 3 = 18.</p><div class="tbl"><table><tr><th></th><th class="n">Project 1</th><th class="n">Project 2</th></tr><tr><td>Year 0</td><td class="n">-100</td><td class="n">-60</td></tr><tr><td>Year 1</td><td class="n">60</td><td class="n">36</td></tr><tr><td>Year 2</td><td class="n">30</td><td class="n">16</td></tr><tr><td>Year 3 (incl. residual)</td><td class="n">40</td><td class="n">28</td></tr><tr class="tot"><td>NPV at 10%</td><td class="n">9.39</td><td class="n">6.99</td></tr><tr><td>IRR (approx.)</td><td class="n">15.8%</td><td class="n">16.9%</td></tr><tr><td>Payback</td><td class="n">2.30 yrs</td><td class="n">2.36 yrs</td></tr></table></div><p>Payback uses year-3 operating cash only (33 and 22), not the residual value. Choose <b>Project 1</b>: higher NPV, so it adds more wealth. IRR prefers Project 2 because it ignores the size of the investment, which is exactly the IRR weakness in the summary.</p>
+    </div></details></div>
+  <div class="q" data-id="b10-3"><div class="qhead"><span class="lvl h">Hard</span><span class="lvl b">Book</span><span class="qn">Ex 10.2 · p. 347</span></div>
+    <p>Newton Electronics, three options for a hearing aid (data on p. 347). Ignore tax; cost of capital 10%. Find the NPV of each option and recommend one. Watch for sunk costs and opportunity costs. (£m, two decimals)</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>Ignore the £5m R&D and £50k market research: sunk.</p><p><b>Option 1, make it:</b> contribution 800k × 16 = 12.8; 1,400k × 8 = 11.2; 1,800k × 8 = 14.4; 1,200k × 8 = 9.6; 500k × 6 = 3.0. Each year subtract cash fixed costs 0.8 (2.4 less depreciation 1.6), marketing 2.0 and lost rent 0.1 (opportunity cost). Year 0: −9 plant − 3 working capital. Year 5: + residual 1 + working capital 3. Cash flows: −12, 9.9, 8.3, 11.5, 6.7, 4.1 → NPV <b>19.62</b>.</p><p><b>Option 2, licence:</b> royalty £5 on sales 10% higher: 4.4, 7.7, 9.9, 6.6, 2.75 → NPV <b>24.02</b>.</p><p><b>Option 3, sell the patent:</b> 12 now + 12 ÷ 1.1² = <b>21.92</b>.</p><p>On these numbers choose <b>Option 2</b>. Also consider how reliable the forecasts and the licensee are, the risk of each option (Option 3 is near-certain cash), and the strategic value of building manufacturing skills.</p>
+    </div></details></div>
+  <div class="q" data-id="b10-4"><div class="qhead"><span class="lvl h">Hard</span><span class="lvl b">Book</span><span class="qn">Ex 10.3 · p. 348</span></div>
+    <p>Chesterfield Wanderers has £10m and two mutually exclusive options. <b>Option 1:</b> buy "Bazza" Ramsey now for £10m; sell Vinnie Smith now for £2.2m (otherwise Vinnie stays 5 years on £400k a year plus a £200k loyalty bonus at year 5). With Bazza: gate receipts +£2.5m in year 1 and +£1.3m in years 2–5; advertising +£1.2m a year; Bazza's salary £800k a year, loyalty bonus £400k at year 5, sold for £1m at year 5. <b>Option 2:</b> improve the west stand for £10m, paid at the end of year 1; gate receipts fall £1.8m in year 1 (stand closed), then +£4.4m a year in years 2–5; no effect on the ground's value when it is sold in 5 years. Extra ground staff (£350k a year) are hired whichever option is chosen. Cost of capital 10%. Find each option's incremental cash flows and NPV, and choose.</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <div class="tbl"><table><tr><th>£m</th><th class="n">Option 1</th><th class="n">Option 2</th></tr><tr><td>Year 0: Bazza fee −10, Vinnie sold +2.2</td><td class="n">-7.8</td><td class="n">0</td></tr><tr><td>Year 1</td><td class="n">3.3</td><td class="n">-11.8</td></tr><tr><td>Years 2–4 (each)</td><td class="n">2.1</td><td class="n">4.4</td></tr><tr><td>Year 5</td><td class="n">2.9</td><td class="n">4.4</td></tr><tr class="tot"><td>NPV at 10%</td><td class="n">1.75</td><td class="n">1.95</td></tr></table></div><p>Option 1, year 1: gate 2.5 + advertising 1.2 − Bazza 0.8 + Vinnie's salary saved 0.4 = 3.3. Years 2–4: 1.3 + 1.2 − 0.8 + 0.4 = 2.1. Year 5: 2.1 − Bazza bonus 0.4 + Vinnie bonus saved 0.2 + transfer 1.0 = 2.9.</p><p>Option 2, year 1: −10 − 1.8 = −11.8. The ground staff wages are the same under both options, so they are not incremental. The accumulated £10m is not a cash flow either.</p><p>(c) Choose <b>Option 2</b>, though the gap is small. (d) NPV is still the right logic, but a football club may have other goals (winning trophies, keeping fans), and forecasts of gate receipts and player values are very uncertain.</p>
+    </div></details></div>
+  <div class="q" data-id="b10-5"><div class="qhead"><span class="lvl h">Hard</span><span class="lvl b">Book</span><span class="qn">Ex 10.4 · pp. 348–349</span></div>
+    <p>C. George (Controls) Ltd makes 50,000 thermostats a year at £12.40. Per unit now: labour 3.30, materials 3.65, variable overheads 1.58, fixed overheads 1.60. Old equipment: carrying amount £300,000; could be sold now for £150,000 or in four years for £40,000. New equipment: £670,000, life 4 years, residual £70,000. With it, per unit: labour 1.20, materials 3.20, variable overheads 1.40, fixed overheads 3.30. Depreciation rises by £85,000 a year; other fixed costs unchanged. Inventories can be cut by £130,000 at once. Cost of capital 12%. Find the incremental cash flows and NPV, and advise. Why use cash flows rather than profit?</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>Savings per unit: labour 2.10 + materials 0.45 + variable overheads 0.18 = 2.73 → × 50,000 = <b>£136,500 a year</b>. The rise in fixed overhead per unit (1.60 → 3.30 = £85,000) is only depreciation, not cash, so ignore it. Also ignore the £300,000 carrying amount: it is a past cost.</p><div class="tbl"><table><tr><td>Year 0: new equipment −670, old sold +150, inventories cut +130</td><td class="n">-390</td></tr><tr><td>Years 1–3: savings</td><td class="n">136.5</td></tr><tr><td>Year 4: savings 136.5 + new residual 70 − old residual lost 40 − inventories restored 130</td><td class="n">36.5</td></tr><tr class="tot"><td>NPV at 12%</td><td class="n">-38.95</td></tr></table></div><p>(c) NPV is negative, so <b>don't buy</b>. The assistant's report used profit ratios, which include depreciation and ignore timing. Note: I have assumed the inventories return to their old level at the end of year 4 (the cash released comes back). If you assume the reduction is permanent, NPV is +43.66, so check the book's answer for its assumption.</p><p>(d) Cash is what increases owners' wealth and can be spent; profit includes non-cash items like depreciation and depends on accounting choices, while NPV needs the actual timing of cash.</p>
+    </div></details></div>
+  <div class="q" data-id="b10-6"><div class="qhead"><span class="lvl h">Hard</span><span class="lvl b">Book</span><span class="qn">Ex 10.5 · pp. 349–350</span></div>
+    <p>An assistant's project workings (£000, years 0–5) show: sales 450 then 470 a year; materials 126 then 132; labour 90 then 94; overheads 45 then 47 (costed at 50% of labour); depreciation 120 a year; working capital 180 at year 0; interest on working capital 27 a year; write-off of development costs 30 in years 1–3. Return on investment −4.7%. Also: the £600,000 equipment includes an old machine (carrying amount 100) that would otherwise be scrapped for nothing; new equipment costing 500 is bought at year 0; development costs of 90 are already spent; incremental overheads are really 30 a year. Cost of capital 12%. Prepare corrected cash flows, payback and NPV, and advise.</p>
+    <details><summary>Answer and worked solution</summary><div class="ans">
+      <p>Corrections: drop depreciation (not cash; count the 500 outlay instead); the old machine has no opportunity cost (zero NRV); drop the interest on working capital (financing is already in the discount rate); drop the development write-off (sunk); use incremental overheads of 30, not the 50% allocation; release the working capital at the end (assumed).</p><div class="tbl"><table><tr><td>Year 0: equipment −500, working capital −180</td><td class="n">-680</td></tr><tr><td>Year 1: 450 − 126 − 90 − 30</td><td class="n">204</td></tr><tr><td>Years 2–4 (each): 470 − 132 − 94 − 30</td><td class="n">214</td></tr><tr><td>Year 5: 214 + working capital 180</td><td class="n">394</td></tr><tr class="tot"><td>NPV at 12%</td><td class="n">184.63</td></tr></table></div><p>Payback: after 3 years 204 + 214 + 214 = 632, so 48 is still needed; 48 ÷ 214 = 0.22 → about <b>3.2 years</b>.</p><p>(c) Memo: the assistant's loss came from errors of principle. On the correct cash flows the project has an NPV of about <b>+£185,000</b>, so <b>accept</b> it, subject to how reliable the sales and cost forecasts are.</p>
+    </div></details></div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>Sources: EXC 3430 lecture slides (Chapters 1, 2, 3, 5, 7, 8, 10 and the double-entry excurse), worked examples, home, reading and tutoring assignments with solutions, and the Q&amp;A session of 12.11.2026. Practice numbers are new, built in the same style. Textbook material follows Atrill &amp; McLaney, Accounting and Finance for Non-Specialists, 12th edition (Chapters 1, 2, 3, 5, 7, 8, 10), from photos of the chapter summaries and end-of-chapter questions.</footer>
+</div>
+
+<script>
+(function(){
+  const tabs=[...document.querySelectorAll('nav.parts [role=tab]')];
+  const panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')));
+  function show(id,scroll){
+    tabs.forEach((t,i)=>{const on=panels[i].id===id;t.setAttribute('aria-selected',on);panels[i].hidden=!on;});
+    if(scroll) window.scrollTo({top:0});
+  }
+  tabs.forEach(t=>t.addEventListener('click',()=>{const id=t.getAttribute('aria-controls');show(id,true);try{history.replaceState(null,'','#'+id)}catch(e){}}));
+  function fromHash(){
+    const h=(location.hash||'').slice(1);
+    if(!h) return;
+    const el=document.getElementById(h); if(!el) return;
+    const panel=el.closest('[role="tabpanel"]'); if(panel){show(panel.id,false); if(el!==panel) el.scrollIntoView();}
+  }
+  window.addEventListener('hashchange',fromHash); fromHash();
+  document.querySelectorAll('.jump a').forEach(a=>a.addEventListener('click',e=>{const el=document.querySelector(a.getAttribute('href'));if(el){e.preventDefault();el.scrollIntoView();}}));
+
+  const KEY='exc3430-got';
+  let got={}; try{got=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){got={}}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(got))}catch(e){}};
+  const qs=[...document.querySelectorAll('.q[data-id]')];
+  qs.forEach(q=>{
+    const id=q.dataset.id; const head=q.querySelector('.qhead');
+    const lab=document.createElement('label'); lab.className='got';
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.id='got-'+id; cb.checked=!!got[id];
+    lab.htmlFor=cb.id; lab.append(cb,document.createTextNode('Got it'));
+    cb.addEventListener('change',()=>{if(cb.checked)got[id]=1;else delete got[id];save();prog();});
+    head.append(lab);
+  });
+  function prog(){
+    let all=0;
+    document.querySelectorAll('[data-prog]').forEach(p=>{
+      const sec=document.getElementById(p.dataset.prog); const list=[...sec.querySelectorAll('.q[data-id]')];
+      const n=list.filter(q=>got[q.dataset.id]).length; all+=n; p.textContent=n+' of '+list.length+' got right';
+    });
+    document.getElementById('progress-all').textContent='Overall: '+all+' of '+qs.length+' questions ticked';
+  }
+  prog();
+  document.getElementById('close-all').addEventListener('click',()=>document.querySelectorAll('#practice details').forEach(d=>d.open=false));
+  document.getElementById('reset-ticks').addEventListener('click',()=>{got={};save();qs.forEach(q=>{const c=q.querySelector('.got input');if(c)c.checked=false});prog();});
+})();
+</script>
+<script>
+(function(){
+  const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  const root=document.documentElement;
+  const bar=document.getElementById('readbar');
+  // reading time per chapter
+  document.querySelectorAll('#summary section.subject').forEach(sec=>{
+    const words=(sec.textContent||'').trim().split(/\s+/).length;
+    const min=Math.max(1,Math.round(words/180));
+    const t=document.createElement('span'); t.className='readtime'; t.textContent='About '+min+' min read';
+    const h=sec.querySelector('h3'); if(h) h.after(t);
+  });
+  document.querySelectorAll('#practice section.subject').forEach(sec=>{
+    const n=sec.querySelectorAll('.q').length;
+    const t=document.createElement('span'); t.className='readtime'; t.textContent=n+' questions, about '+(n*3)+' min';
+    const h=sec.querySelector('h3'); if(h) h.after(t);
+  });
+  // one chapter at a time
+  function setup(panelId){
+    const panel=document.getElementById(panelId); if(!panel) return null;
+    const secs=[...panel.querySelectorAll('section.subject')]; if(!secs.length) return null;
+    panel.classList.add('onechap');
+    const links=[...panel.querySelectorAll('.jump a')];
+    const count=document.createElement('p'); count.className='chapcount';
+    panel.querySelector('.jump').after(count);
+    const KEY='exc3430-chap-'+panelId;
+    function go(i,scroll){
+      i=Math.max(0,Math.min(secs.length-1,i));
+      secs.forEach((s,j)=>s.hidden=j!==i);
+      links.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+secs[i].id?'true':'false'));
+      count.textContent='Chapter '+(i+1)+' of '+secs.length;
+      store.set(KEY,secs[i].id);
+      if(scroll) panel.querySelector('h2').scrollIntoView();
+      upd();
+    }
+    secs.forEach((s,i)=>{
+      const nav=document.createElement('div'); nav.className='chapnav';
+      if(i>0){const b=document.createElement('button');b.type='button';b.textContent='← Previous chapter';b.onclick=()=>go(i-1,true);nav.append(b);}
+      if(i<secs.length-1){const b=document.createElement('button');b.type='button';b.className='next';b.textContent='Next: '+(links[i+1]?links[i+1].textContent:'chapter')+' →';b.onclick=()=>go(i+1,true);nav.append(b);}
+      else{const d=document.createElement('span');d.className='readtime';d.textContent='Last chapter. Well done.';nav.append(d);}
+      s.append(nav);
+    });
+    links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();const i=secs.findIndex(s=>'#'+s.id===a.getAttribute('href'));if(i>=0)go(i,true);},true));
+    const saved=store.get(KEY); const si=secs.findIndex(s=>s.id===saved);
+    go(si>=0?si:0,false);
+    return {secs,go};
+  }
+  const ctrl=[setup('summary'),setup('practice')].filter(Boolean);
+  function fromHash(){const h=(location.hash||'').slice(1);ctrl.forEach(c=>{const i=c.secs.findIndex(s=>s.id===h);if(i>=0){c.go(i,false);c.secs[i].scrollIntoView();}});}
+  window.addEventListener('hashchange',fromHash); fromHash();
+  // progress bar
+  function upd(){
+    const max=document.documentElement.scrollHeight-innerHeight;
+    bar.style.width=(max>0?Math.min(100,scrollY/max*100):100)+'%';
+    if(root.classList.contains('focus')) lite();
+  }
+  addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd);
+  document.querySelectorAll('nav.parts [role=tab]').forEach(t=>t.addEventListener('click',()=>setTimeout(upd,0)));
+  // focus mode
+  const blocks=[...document.querySelectorAll('main [role=tabpanel] > p, main [role=tabpanel] > .grid2 > .card, main [role=tabpanel] > .callout, main [role=tabpanel] > .exp, section.subject > *:not(.chapnav):not(.qs):not(ul):not(.tb), section.subject > ul > li, .tb > .eyebrow, .tb > .tbnote, .tblist > li, .qs > .q, main [role=tabpanel] > .watch, main [role=tabpanel] > ul:not(.jump)')];
+  blocks.forEach(b=>b.setAttribute('data-fb',''));
+  function lite(){
+    const mid=innerHeight*0.4; let best=null,bd=1e9;
+    blocks.forEach(b=>{b.classList.remove('lit'); if(!b.offsetParent) return; const r=b.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return; const d=(r.top<=mid&&r.bottom>=mid)?0:Math.min(Math.abs(r.top-mid),Math.abs(r.bottom-mid)); if(d<bd){bd=d;best=b;}});
+    if(best) best.classList.add('lit');
+  }
+  function toggle(btn,cls,key){
+    const on=!root.classList.contains(cls); root.classList.toggle(cls,on); btn.setAttribute('aria-pressed',on); store.set(key,on?'1':'0'); upd();
+  }
+  const bf=document.getElementById('btn-focus'), bb=document.getElementById('btn-big');
+  bf.onclick=()=>toggle(bf,'focus','exc3430-focus'); bb.onclick=()=>toggle(bb,'big','exc3430-big');
+  if(store.get('exc3430-focus')==='1'){root.classList.add('focus');bf.setAttribute('aria-pressed','true');}
+  if(store.get('exc3430-big')==='1'){root.classList.add('big');bb.setAttribute('aria-pressed','true');}
+  upd();
+})();
+</script>
+
